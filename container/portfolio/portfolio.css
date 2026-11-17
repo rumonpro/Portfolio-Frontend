@@ -51,8 +51,9 @@
     border-radius: 20px;
     border: 1px solid rgba(255, 255, 255, 0.03);
     overflow: hidden;
-    height: 320px;
-    /* Fixed height for consistency */
+    min-height: 325px;
+    height: 325px;
+    /* Fixed height for consistent grid layout */
     transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     will-change: transform;
 }
@@ -88,7 +89,7 @@
 /* Text Side */
 .card-content-box {
     flex: 1.2;
-    padding: 24px 26px;
+    padding: 20px 24px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -111,7 +112,7 @@
 }
 
 .card-content-box h3 {
-    font-size: clamp(1.05rem, 0.3vw + 0.98rem, 1.22rem);
+    font-size: clamp(1.02rem, 0.3vw + 0.95rem, 1.18rem);
     font-weight: 700;
     margin-bottom: 6px;
     color: #ffffff;
@@ -121,8 +122,8 @@
 }
 
 .card-content-box p {
-    font-size: 0.88rem;
-    line-height: 1.45;
+    font-size: 0.86rem;
+    line-height: 1.42;
     color: #8c8da3;
     margin: 0 0 10px 0;
     position: relative;
@@ -140,7 +141,7 @@
     flex-wrap: wrap;
     gap: 6px;
     margin-top: 0px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     position: relative;
     z-index: 5;
 }
@@ -172,7 +173,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-top: 4px;
+    margin-top: 2px;
     position: relative;
     z-index: 5;
     padding-top: 2px;
@@ -221,14 +222,6 @@
     background-color: rgba(255, 107, 107, 0.1);
     border-radius: 20px;
     border: 1px solid rgba(255, 107, 107, 0.2);
-}
-
-.project-links {
-    display: flex;
-    gap: 20px;
-    margin-top: 15px;
-    position: relative;
-    z-index: 5;
 }
 
 .project-link {
