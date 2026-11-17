@@ -1,4 +1,4 @@
-// Blog Slider Logic
+// Blog Slider & Interactive Modal Logic
 var IS_LOCAL_ENV = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
 var BACKEND_BASE_URL = IS_LOCAL_ENV ? "http://localhost:5000" : "https://portfolio-backend-h88g.vercel.app";
 
@@ -125,6 +125,7 @@ async function loadBlogs() {
         });
 
         initSlider();
+        initBlogModalListeners();
 
     } catch (error) {
         console.error('Error loading blogs:', error);
@@ -135,6 +136,9 @@ async function loadBlogs() {
 function createBlogCard(blog) {
     const card = document.createElement('div');
     card.className = 'blog-card';
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', `Read ${blog.title}`);
 
     const date = new Date(blog.createdAt);
     const formattedDate = date.toLocaleDateString('en-US', {
@@ -157,26 +161,124 @@ function createBlogCard(blog) {
         <div class="blog-card-content">
             <h3>${blog.title}</h3>
             <p>${preview}</p>
-            <a href="blog-details.html?id=${encodeURIComponent(blog._id)}" class="blog-read-more" data-blog-id="${blog._id}">Read More →</a>
+            <a href="javascript:void(0)" class="blog-read-more" data-blog-id="${blog._id}">Read More →</a>
         </div>
     `;
 
+    // Click on "Read More →" opens the modal
     const readMoreBtn = card.querySelector('.blog-read-more');
-    readMoreBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        navigateToBlogDetail(blog._id);
+    if (readMoreBtn) {
+        readMoreBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            openBlogModal(blog);
+        });
+    }
+
+    // Single click on card opens modal immediately
+    card.addEventListener('click', (e) => {
+        openBlogModal(blog);
+    });
+
+    card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openBlogModal(blog);
+        }
     });
 
     return card;
 }
 
-function navigateToBlogDetail(blogId) {
-    try {
-        sessionStorage.setItem('selectedBlogId', blogId);
-    } catch (e) {
-        console.warn('sessionStorage error:', e);
+// Blog Detail Modal Logic
+function openBlogModal(blog) {
+    const modal = document.getElementById('blogModal');
+    if (!modal) return;
+
+    const modalImg = document.getElementById('blogModalImg');
+    const modalDate = document.getElementById('blogModalDate');
+    const modalCategory = document.getElementById('blogModalCategory');
+    const modalAuthor = document.getElementById('blogModalAuthor');
+    const modalTitle = document.getElementById('blogModalTitle');
+    const modalTags = document.getElementById('blogModalTags');
+    const modalBody = document.getElementById('blogModalBody');
+    const fullPageBtn = document.getElementById('blogModalFullPageBtn');
+
+    if (modalImg) modalImg.src = resolveBlogImageUrl(blog.image);
+    if (modalDate) {
+        modalDate.innerText = new Date(blog.createdAt || Date.now()).toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric'
+        }).toUpperCase();
     }
-    window.location.href = 'blog-details.html?id=' + encodeURIComponent(blogId);
+
+    const tags = Array.isArray(blog.tags) ? blog.tags : [];
+    const primaryTag = tags[0] || 'CYBER SECURITY';
+    if (modalCategory) modalCategory.innerHTML = `<i class="fas fa-folder"></i> ${primaryTag.toUpperCase()}`;
+    if (modalAuthor) modalAuthor.innerText = (blog.author || 'ADMIN').toUpperCase();
+    if (modalTitle) modalTitle.innerText = blog.title || 'Untitled Blog';
+
+    if (modalTags) {
+        if (tags.length > 0) {
+            modalTags.innerHTML = tags.map(t => `<span>#${t}</span>`).join('');
+            modalTags.style.display = 'flex';
+        } else {
+            modalTags.style.display = 'none';
+        }
+    }
+
+    if (modalBody) {
+        const paragraphs = String(blog.content || '')
+            .split(/\n+/)
+            .map(p => p.trim())
+            .filter(Boolean);
+        modalBody.innerHTML = paragraphs.length > 0
+            ? paragraphs.map(p => `<p>${p}</p>`).join('')
+            : '<p>No content available.</p>';
+    }
+
+    if (fullPageBtn) {
+        fullPageBtn.href = `blog-details.html?id=${encodeURIComponent(blog._id)}`;
+        fullPageBtn.onclick = () => {
+            try {
+                sessionStorage.setItem('selectedBlogId', blog._id);
+            } catch (e) {}
+        };
+    }
+
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeBlogModal() {
+    const modal = document.getElementById('blogModal');
+    if (!modal) return;
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = 'auto';
+}
+
+function initBlogModalListeners() {
+    const closeBtn = document.getElementById('blogModalCloseBtn');
+    const dismissBtn = document.getElementById('blogModalDismissBtn');
+    const modal = document.getElementById('blogModal');
+
+    if (closeBtn) closeBtn.onclick = closeBlogModal;
+    if (dismissBtn) dismissBtn.onclick = closeBlogModal;
+
+    if (modal) {
+        modal.onclick = (e) => {
+            if (e.target === modal) closeBlogModal();
+        };
+    }
+
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal && modal.classList.contains('is-open')) {
+            closeBlogModal();
+        }
+    });
 }
 
 function initSlider() {

@@ -225,12 +225,14 @@
             padding: 20px;
             opacity: 0;
             visibility: hidden;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
+            pointer-events: none;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
         }
 
         .project-modal-backdrop.is-open {
             opacity: 1;
             visibility: visible;
+            pointer-events: auto;
         }
 
         .project-modal-content {
@@ -688,26 +690,20 @@
                     <p>${truncatedDesc}</p>
                     ${techTags ? `<div class="project-tags">${techTags}</div>` : ''}
                     <div class="project-links" style="display: flex; gap: 10px; align-items: center; margin-top: auto;">
-                        <button class="card-view-btn" data-project-id="${project._id}">
+                        <button type="button" class="card-view-btn" data-project-id="${project._id}">
                             <i class="fas fa-eye"></i> Details
                         </button>
-                        ${project.liveLink ? `<a href="${project.liveLink}" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fas fa-external-link-alt"></i> Live</a>` : ''}
-                        ${project.githubLink ? `<a href="${project.githubLink}" target="_blank" rel="noopener noreferrer" class="project-link github-link"><i class="fab fa-github"></i> Code</a>` : ''}
+                        ${project.liveLink ? `<a href="${project.liveLink}" target="_blank" rel="noopener noreferrer" class="project-link" onclick="event.stopPropagation()"><i class="fas fa-external-link-alt"></i> Live</a>` : ''}
+                        ${project.githubLink ? `<a href="${project.githubLink}" target="_blank" rel="noopener noreferrer" class="project-link github-link" onclick="event.stopPropagation()"><i class="fab fa-github"></i> Code</a>` : ''}
                     </div>
                 </div>
             `;
 
-            // Open modal on clicking card content or details button
-            const detailsBtn = card.querySelector('.card-view-btn');
-            if (detailsBtn) {
-                detailsBtn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    openProjectModal(project);
-                });
-            }
-
+            // Single click anywhere on card opens modal immediately
             card.addEventListener('click', (e) => {
                 if (e.target.closest('a')) return;
+                openProjectModal(project);
+            });
                 openProjectModal(project);
             });
 

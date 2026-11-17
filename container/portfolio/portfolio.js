@@ -131,8 +131,9 @@ async function loadProjects() {
             portfolioGrid.appendChild(card);
         });
 
-        // Re-initialize particles for new cards
+        // Initialize particles for new cards
         initPortfolioCardParticles();
+        initProjectModalListeners();
 
     } catch (error) {
         console.error('Error loading projects:', error);
@@ -158,9 +159,12 @@ function resolveProjectImageUrl(rawUrl) {
 function createPortfolioCard(project) {
     const card = document.createElement('div');
     card.className = 'portfolio-card';
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', `View details for ${project.name}`);
 
     const imageUrl = resolveProjectImageUrl(project.image);
-    const maxChars = 160;
+    const maxChars = 150;
     const truncatedDesc = project.description && project.description.length > maxChars
         ? project.description.substring(0, maxChars) + '...'
         : (project.description || '');
@@ -175,17 +179,112 @@ function createPortfolioCard(project) {
         </div>
         <div class="card-content-box">
             <canvas class="portfolio-card-canvas" aria-hidden="true"></canvas>
+            ${project.category ? `<span style="font-size: 0.75rem; text-transform: uppercase; color: #ff8453; font-weight: 700; margin-bottom: 4px; letter-spacing: 0.5px;">${project.category}</span>` : ''}
             <h3>${project.name}</h3>
             <p>${truncatedDesc}</p>
             ${techTags ? `<div class="project-tags">${techTags}</div>` : ''}
             <div class="project-links">
-                ${project.liveLink ? `<a href="${project.liveLink}" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fas fa-external-link-alt"></i> Live Preview</a>` : ''}
-                ${project.githubLink ? `<a href="${project.githubLink}" target="_blank" rel="noopener noreferrer" class="project-link github-link"><i class="fab fa-github"></i> GitHub</a>` : ''}
+                ${project.liveLink ? `<a href="${project.liveLink}" target="_blank" rel="noopener noreferrer" class="project-link" onclick="event.stopPropagation()"><i class="fas fa-external-link-alt"></i> Live Preview</a>` : ''}
+                ${project.githubLink ? `<a href="${project.githubLink}" target="_blank" rel="noopener noreferrer" class="project-link github-link" onclick="event.stopPropagation()"><i class="fab fa-github"></i> GitHub</a>` : ''}
             </div>
         </div>
     `;
 
+    // Single click immediately opens modal
+    card.addEventListener('click', (e) => {
+        if (e.target.closest('a')) return;
+        openProjectModal(project);
+    });
+
+    card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openProjectModal(project);
+        }
+    });
+
     return card;
+}
+
+// Project Details Modal Handling
+function openProjectModal(project) {
+    const modal = document.getElementById('projectModal');
+    if (!modal) return;
+
+    const modalImg = document.getElementById('modalImg');
+    const modalCategory = document.getElementById('modalCategory');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const techContainer = document.getElementById('modalTechStack');
+    const liveBtn = document.getElementById('modalLiveBtn');
+    const githubBtn = document.getElementById('modalGithubBtn');
+
+    if (modalImg) modalImg.src = resolveProjectImageUrl(project.image);
+    if (modalCategory) modalCategory.innerText = project.category || 'General';
+    if (modalTitle) modalTitle.innerText = project.name || 'Untitled';
+    if (modalDesc) modalDesc.innerText = project.description || 'No description available.';
+
+    if (techContainer) {
+        if (Array.isArray(project.techStack) && project.techStack.length > 0) {
+            techContainer.innerHTML = project.techStack.map(t => `<span>${t}</span>`).join('');
+            techContainer.style.display = 'flex';
+        } else {
+            techContainer.style.display = 'none';
+        }
+    }
+
+    if (liveBtn) {
+        if (project.liveLink && project.liveLink !== '#') {
+            liveBtn.href = project.liveLink;
+            liveBtn.style.display = 'inline-flex';
+        } else {
+            liveBtn.style.display = 'none';
+        }
+    }
+
+    if (githubBtn) {
+        if (project.githubLink && project.githubLink !== '#') {
+            githubBtn.href = project.githubLink;
+            githubBtn.style.display = 'inline-flex';
+        } else {
+            githubBtn.style.display = 'none';
+        }
+    }
+
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeProjectModal() {
+    const modal = document.getElementById('projectModal');
+    if (!modal) return;
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = 'auto';
+}
+
+function initProjectModalListeners() {
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+    const projectModal = document.getElementById('projectModal');
+
+    if (modalCloseBtn) {
+        modalCloseBtn.onclick = closeProjectModal;
+    }
+
+    if (projectModal) {
+        projectModal.onclick = (e) => {
+            if (e.target === projectModal) {
+                closeProjectModal();
+            }
+        };
+    }
+
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && projectModal && projectModal.classList.contains('is-open')) {
+            closeProjectModal();
+        }
+    });
 }
 
 // High-Performance Particle System for Portfolio Cards
@@ -291,7 +390,6 @@ function initPortfolioCardParticles() {
         raf = requestAnimationFrame(animate);
     }
 
-    // Pause entire portfolio animation loop when scrolled out of viewport
     if (portfolioSection && 'IntersectionObserver' in window) {
         const observer = new IntersectionObserver((entries) => {
             isSectionVisible = entries[0].isIntersecting;

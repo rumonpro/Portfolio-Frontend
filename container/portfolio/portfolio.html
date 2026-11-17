@@ -20,4 +20,30 @@
             </a>
         </div>
     </div>
+
+    <!-- Interactive Project Detail Modal Popup -->
+    <div class="project-modal-backdrop" id="projectModal" aria-hidden="true">
+        <div class="project-modal-content" role="dialog" aria-modal="true">
+            <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-image-wrapper">
+                <img id="modalImg" src="./Assets/1.jpg" alt="Project Preview" onerror="this.src='./Assets/1.jpg'">
+            </div>
+            <div class="modal-body">
+                <span class="modal-category-badge" id="modalCategory">General</span>
+                <h2 class="modal-title" id="modalTitle">Project Title</h2>
+                <div class="modal-tech-stack" id="modalTechStack"></div>
+                <p class="modal-desc" id="modalDesc">Project description goes here...</p>
+                <div class="modal-actions" id="modalActions">
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="modal-action-btn btn-live" id="modalLiveBtn">
+                        <i class="fas fa-external-link-alt"></i> Live Preview
+                    </a>
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="modal-action-btn btn-github" id="modalGithubBtn">
+                        <i class="fab fa-github"></i> GitHub Source
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
 </section>
