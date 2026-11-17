@@ -2,15 +2,122 @@
 var IS_LOCAL_ENV = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
 var BACKEND_BASE_URL = IS_LOCAL_ENV ? "http://localhost:5000" : "https://portfolio-backend-h88g.vercel.app";
 
+const DEFAULT_PROJECTS = [
+    {
+        _id: "proj_101",
+        name: "CyberGuard - Enterprise Vulnerability Scanner",
+        description: "An automated web security auditing and penetration testing platform designed to scan web applications for OWASP Top 10 vulnerabilities, SSL misconfigurations, header leaks, and open ports.",
+        techStack: ["Python", "OWASP ZAP", "Bash", "Docker", "Security"],
+        liveLink: "https://github.com/rumonpro",
+        githubLink: "https://github.com/rumonpro",
+        image: "Assets/1.jpg",
+        category: "Cyber Security"
+    },
+    {
+        _id: "proj_102",
+        name: "Qnifly Digital - Corporate Agency Platform",
+        description: "Full-scale modern corporate website for a high-impact digital solutions agency, featuring custom dynamic service modules, responsive interactive UI, and 98+ PageSpeed optimization.",
+        techStack: ["WordPress", "Elementor Pro", "PHP", "JavaScript", "CSS3"],
+        liveLink: "https://github.com/rumonpro",
+        githubLink: "https://github.com/rumonpro",
+        image: "Assets/2.jpg",
+        category: "Web Development"
+    },
+    {
+        _id: "proj_103",
+        name: "SecureVault - Zero-Knowledge Cloud Storage",
+        description: "End-to-end encrypted personal cloud storage application featuring client-side AES-256-GCM encryption, granular file sharing permissions, and cryptographic integrity verification.",
+        techStack: ["React", "Node.js", "Express", "MongoDB", "AES-256"],
+        liveLink: "https://github.com/rumonpro",
+        githubLink: "https://github.com/rumonpro",
+        image: "Assets/3.jpg",
+        category: "Full Stack"
+    },
+    {
+        _id: "proj_104",
+        name: "Luxora Store - High-Performance eCommerce",
+        description: "Ultra-fast online shopping experience featuring custom product customizers, Stripe multi-currency checkout, automated cart recovery, and lightning 1.1s load time.",
+        techStack: ["WooCommerce", "WordPress", "Stripe API", "Tailwind CSS"],
+        liveLink: "https://github.com/rumonpro",
+        githubLink: "https://github.com/rumonpro",
+        image: "Assets/4.jpg",
+        category: "CMS & E-Commerce"
+    },
+    {
+        _id: "proj_105",
+        name: "Sentinel Shield - Real-Time Web Application Firewall",
+        description: "High-throughput reverse proxy inspection engine that detects SQL Injection, Cross-Site Scripting (XSS), and Layer 7 DDoS threats with sub-millisecond overhead and real-time blocking.",
+        techStack: ["Node.js", "Express", "Redis", "Cloudflare API", "Security"],
+        liveLink: "https://github.com/rumonpro",
+        githubLink: "https://github.com/rumonpro",
+        image: "Assets/5.jpg",
+        category: "Cyber Security"
+    },
+    {
+        _id: "proj_106",
+        name: "DevFolio Pro - Interactive Portfolio & CMS",
+        description: "State-of-the-art dark theme developer portfolio powered by GPU-accelerated canvas particles, dynamic REST API CMS, JWT authentication, and interactive visitor analytics.",
+        techStack: ["HTML5", "CSS3", "JavaScript", "Node.js", "Express"],
+        liveLink: "https://portfolio-frontend-one-theta-46.vercel.app/Index.html",
+        githubLink: "https://github.com/rumonpro/Portfolio-Frontend",
+        image: "Assets/6.jpg",
+        category: "Full Stack"
+    },
+    {
+        _id: "proj_107",
+        name: "Apex Fitness - Subscription & Booking Portal",
+        description: "Modern fitness club management web app featuring automated class scheduling, membership recurring billing via Stripe, SMS alerts, and personalized trainer dashboard.",
+        techStack: ["React", "Node.js", "MongoDB", "Stripe", "Tailwind"],
+        liveLink: "https://github.com/rumonpro",
+        githubLink: "https://github.com/rumonpro",
+        image: "Assets/7.jpg",
+        category: "Web Development"
+    },
+    {
+        _id: "proj_108",
+        name: "PassKey Auth - Biometric & FIDO2 Identity Provider",
+        description: "Passwordless authentication service implementing WebAuthn Passkeys, TOTP two-factor authentication, device fingerprinting, and automatic brute-force IP rate limiting.",
+        techStack: ["TypeScript", "Express", "WebAuthn", "JWT", "MongoDB"],
+        liveLink: "https://github.com/rumonpro",
+        githubLink: "https://github.com/rumonpro",
+        image: "Assets/8.jpg",
+        category: "Cyber Security"
+    }
+];
+
+async function fetchProjectsWithFallback() {
+    const urls = [];
+    if (IS_LOCAL_ENV) {
+        urls.push('http://localhost:5000/api/projects');
+    }
+    urls.push('https://portfolio-backend-h88g.vercel.app/api/projects');
+
+    for (const url of urls) {
+        try {
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 3500);
+            const res = await fetch(url, { signal: controller.signal });
+            clearTimeout(timeoutId);
+            if (res.ok) {
+                const data = await res.json();
+                if (Array.isArray(data) && data.length > 0) {
+                    return data;
+                }
+            }
+        } catch (e) {
+            console.warn(`Failed fetching projects from ${url}:`, e.message);
+        }
+    }
+    return DEFAULT_PROJECTS;
+}
+
 async function loadProjects() {
     const portfolioGrid = document.getElementById('portfolioGrid');
     if (!portfolioGrid) return;
 
     try {
-        const response = await fetch(`${BACKEND_BASE_URL}/api/projects`);
-        if (!response.ok) throw new Error('Failed to fetch projects');
-
-        const projects = (await response.json()).slice(0, 8);
+        const rawProjects = await fetchProjectsWithFallback();
+        const projects = rawProjects.slice(0, 8);
 
         if (projects.length === 0) {
             portfolioGrid.innerHTML = '<div class="portfolio-error">No projects uploaded yet</div>';
@@ -33,17 +140,26 @@ async function loadProjects() {
     }
 }
 
+function resolveProjectImageUrl(rawUrl) {
+    if (!rawUrl || typeof rawUrl !== 'string') return './Assets/1.jpg';
+    const trimmed = rawUrl.trim();
+    if (!trimmed) return './Assets/1.jpg';
+    if (trimmed.startsWith('http://') || trimmed.startsWith('https://') || trimmed.startsWith('data:')) {
+        return trimmed;
+    }
+    if (trimmed.startsWith('Assets/') || trimmed.startsWith('./Assets/')) {
+        return trimmed;
+    }
+    if (trimmed.startsWith('/uploads/')) return `${BACKEND_BASE_URL}${trimmed}`;
+    if (trimmed.startsWith('uploads/')) return `${BACKEND_BASE_URL}/${trimmed}`;
+    return trimmed;
+}
+
 function createPortfolioCard(project) {
     const card = document.createElement('div');
     card.className = 'portfolio-card';
 
-    let imageUrl = './Assets/1.jpg';
-    if (project.image) {
-        imageUrl = (project.image.startsWith('http') || project.image.startsWith('data:'))
-            ? project.image
-            : `${BACKEND_BASE_URL}/${project.image}`;
-    }
-
+    const imageUrl = resolveProjectImageUrl(project.image);
     const maxChars = 160;
     const truncatedDesc = project.description && project.description.length > maxChars
         ? project.description.substring(0, maxChars) + '...'
@@ -63,8 +179,8 @@ function createPortfolioCard(project) {
             <p>${truncatedDesc}</p>
             ${techTags ? `<div class="project-tags">${techTags}</div>` : ''}
             <div class="project-links">
-                ${project.liveLink ? `<a href="${project.liveLink}" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> Live Preview</a>` : ''}
-                ${project.githubLink ? `<a href="${project.githubLink}" target="_blank" class="project-link github-link"><i class="fab fa-github"></i> GitHub</a>` : ''}
+                ${project.liveLink ? `<a href="${project.liveLink}" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fas fa-external-link-alt"></i> Live Preview</a>` : ''}
+                ${project.githubLink ? `<a href="${project.githubLink}" target="_blank" rel="noopener noreferrer" class="project-link github-link"><i class="fab fa-github"></i> GitHub</a>` : ''}
             </div>
         </div>
     `;
