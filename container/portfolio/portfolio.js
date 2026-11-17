@@ -164,7 +164,7 @@ function createPortfolioCard(project) {
     card.setAttribute('aria-label', `View details for ${project.name}`);
 
     const imageUrl = resolveProjectImageUrl(project.image);
-    const maxChars = 90;
+    const maxChars = 200;
     const truncatedDesc = project.description && project.description.length > maxChars
         ? project.description.substring(0, maxChars) + '...'
         : (project.description || '');

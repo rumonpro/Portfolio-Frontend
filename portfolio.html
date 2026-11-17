@@ -669,7 +669,7 @@
             const card = document.createElement('div');
             card.className = 'portfolio-card';
             const imageUrl = resolveProjectImageUrl(project.image);
-            const maxChars = 90;
+            const maxChars = 200;
             const truncatedDesc = project.description && project.description.length > maxChars
                 ? project.description.substring(0, maxChars) + '...'
                 : (project.description || '');
