@@ -164,13 +164,13 @@ function createPortfolioCard(project) {
     card.setAttribute('aria-label', `View details for ${project.name}`);
 
     const imageUrl = resolveProjectImageUrl(project.image);
-    const maxChars = 150;
+    const maxChars = 90;
     const truncatedDesc = project.description && project.description.length > maxChars
         ? project.description.substring(0, maxChars) + '...'
         : (project.description || '');
 
     const techTags = Array.isArray(project.techStack)
-        ? project.techStack.map(tag => `<span>${tag}</span>`).join('')
+        ? project.techStack.slice(0, 4).map(tag => `<span>${tag}</span>`).join('')
         : '';
 
     card.innerHTML = `
@@ -179,7 +179,7 @@ function createPortfolioCard(project) {
         </div>
         <div class="card-content-box">
             <canvas class="portfolio-card-canvas" aria-hidden="true"></canvas>
-            ${project.category ? `<span style="font-size: 0.75rem; text-transform: uppercase; color: #ff8453; font-weight: 700; margin-bottom: 4px; letter-spacing: 0.5px;">${project.category}</span>` : ''}
+            <span class="card-category-tag">${project.category || 'General'}</span>
             <h3>${project.name}</h3>
             <p>${truncatedDesc}</p>
             ${techTags ? `<div class="project-tags">${techTags}</div>` : ''}
