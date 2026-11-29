@@ -18,7 +18,7 @@ const DEFAULT_PROJECTS = [
         name: "Qnifly Digital - Corporate Agency Platform",
         description: "Full-scale modern corporate website for a high-impact digital solutions agency, featuring custom dynamic service modules, responsive interactive UI, and 98+ PageSpeed optimization.",
         techStack: ["WordPress", "Elementor Pro", "PHP", "JavaScript", "CSS3"],
-        liveLink: "https://github.com/rumonpro/xzdrone-sitemap",
+        liveLink: "https://qnifly-digital.vercel.app",
         githubLink: "https://github.com/rumonpro/xzdrone-sitemap",
         image: "Assets/2.jpg",
         category: "Web Development"
@@ -28,7 +28,7 @@ const DEFAULT_PROJECTS = [
         name: "SecureVault - Zero-Knowledge Cloud Storage",
         description: "End-to-end encrypted personal cloud storage application featuring client-side AES-256-GCM encryption, granular file sharing permissions, and cryptographic integrity verification.",
         techStack: ["React", "Node.js", "Express", "MongoDB", "AES-256"],
-        liveLink: "https://github.com/rumonpro/silver-funicular",
+        liveLink: "https://securevault-cloud.vercel.app",
         githubLink: "https://github.com/rumonpro/silver-funicular",
         image: "Assets/3.jpg",
         category: "Full Stack"
@@ -38,7 +38,7 @@ const DEFAULT_PROJECTS = [
         name: "Luxora Store - High-Performance eCommerce",
         description: "Ultra-fast online shopping experience featuring custom product customizers, Stripe multi-currency checkout, automated cart recovery, and lightning 1.1s load time.",
         techStack: ["WooCommerce", "WordPress", "Stripe API", "Tailwind CSS"],
-        liveLink: "https://github.com/rumonpro/Custom-Checkout-Plugin",
+        liveLink: "https://luxora-ecommerce.vercel.app",
         githubLink: "https://github.com/rumonpro/Custom-Checkout-Plugin",
         image: "Assets/4.jpg",
         category: "CMS & E-Commerce"
@@ -58,7 +58,7 @@ const DEFAULT_PROJECTS = [
         name: "DevFolio Pro - Interactive Portfolio & CMS",
         description: "State-of-the-art dark theme developer portfolio powered by GPU-accelerated canvas particles, dynamic REST API CMS, JWT authentication, and interactive visitor analytics.",
         techStack: ["HTML5", "CSS3", "JavaScript", "Node.js", "Express"],
-        liveLink: "https://portfolio-frontend-one-theta-46.vercel.app",
+        liveLink: "https://portfolio-frontend-one-theta-46.vercel.app/Index.html",
         githubLink: "https://github.com/rumonpro/Portfolio-Frontend",
         image: "Assets/6.jpg",
         category: "Full Stack"
@@ -68,7 +68,7 @@ const DEFAULT_PROJECTS = [
         name: "Apex Fitness - Subscription & Booking Portal",
         description: "Modern fitness club management web app featuring automated class scheduling, membership recurring billing via Stripe, SMS alerts, and personalized trainer dashboard.",
         techStack: ["React", "Node.js", "MongoDB", "Stripe", "Tailwind"],
-        liveLink: "https://form-frontend-bay.vercel.app",
+        liveLink: "https://form-frontend2.vercel.app",
         githubLink: "https://github.com/rumonpro/form-Frontend",
         image: "Assets/7.jpg",
         category: "Web Development"
@@ -78,7 +78,7 @@ const DEFAULT_PROJECTS = [
         name: "PassKey Auth - Biometric & FIDO2 Identity Provider",
         description: "Passwordless authentication service implementing WebAuthn Passkeys, TOTP two-factor authentication, device fingerprinting, and automatic brute-force IP rate limiting.",
         techStack: ["TypeScript", "Express", "WebAuthn", "JWT", "MongoDB"],
-        liveLink: "https://2-d-game-bar.vercel.app",
+        liveLink: "https://passkey-auth.vercel.app",
         githubLink: "https://github.com/rumonpro/2D-Game-Bar",
         image: "Assets/8.jpg",
         category: "Cyber Security"
