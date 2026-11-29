@@ -8,8 +8,8 @@ const DEFAULT_PROJECTS = [
         name: "CyberGuard - Enterprise Vulnerability Scanner",
         description: "An automated web security auditing and penetration testing platform designed to scan web applications for OWASP Top 10 vulnerabilities, SSL misconfigurations, header leaks, and open ports.",
         techStack: ["Python", "OWASP ZAP", "Bash", "Docker", "Security"],
-        liveLink: "https://github.com/rumonpro",
-        githubLink: "https://github.com/rumonpro",
+        liveLink: "https://cyber-backend-nine.vercel.app",
+        githubLink: "https://github.com/rumonpro/Cyber-Backend",
         image: "Assets/1.jpg",
         category: "Cyber Security"
     },
@@ -18,8 +18,8 @@ const DEFAULT_PROJECTS = [
         name: "Qnifly Digital - Corporate Agency Platform",
         description: "Full-scale modern corporate website for a high-impact digital solutions agency, featuring custom dynamic service modules, responsive interactive UI, and 98+ PageSpeed optimization.",
         techStack: ["WordPress", "Elementor Pro", "PHP", "JavaScript", "CSS3"],
-        liveLink: "https://github.com/rumonpro",
-        githubLink: "https://github.com/rumonpro",
+        liveLink: "https://github.com/rumonpro/xzdrone-sitemap",
+        githubLink: "https://github.com/rumonpro/xzdrone-sitemap",
         image: "Assets/2.jpg",
         category: "Web Development"
     },
@@ -28,8 +28,8 @@ const DEFAULT_PROJECTS = [
         name: "SecureVault - Zero-Knowledge Cloud Storage",
         description: "End-to-end encrypted personal cloud storage application featuring client-side AES-256-GCM encryption, granular file sharing permissions, and cryptographic integrity verification.",
         techStack: ["React", "Node.js", "Express", "MongoDB", "AES-256"],
-        liveLink: "https://github.com/rumonpro",
-        githubLink: "https://github.com/rumonpro",
+        liveLink: "https://github.com/rumonpro/silver-funicular",
+        githubLink: "https://github.com/rumonpro/silver-funicular",
         image: "Assets/3.jpg",
         category: "Full Stack"
     },
@@ -38,8 +38,8 @@ const DEFAULT_PROJECTS = [
         name: "Luxora Store - High-Performance eCommerce",
         description: "Ultra-fast online shopping experience featuring custom product customizers, Stripe multi-currency checkout, automated cart recovery, and lightning 1.1s load time.",
         techStack: ["WooCommerce", "WordPress", "Stripe API", "Tailwind CSS"],
-        liveLink: "https://github.com/rumonpro",
-        githubLink: "https://github.com/rumonpro",
+        liveLink: "https://github.com/rumonpro/Custom-Checkout-Plugin",
+        githubLink: "https://github.com/rumonpro/Custom-Checkout-Plugin",
         image: "Assets/4.jpg",
         category: "CMS & E-Commerce"
     },
@@ -48,8 +48,8 @@ const DEFAULT_PROJECTS = [
         name: "Sentinel Shield - Real-Time Web Application Firewall",
         description: "High-throughput reverse proxy inspection engine that detects SQL Injection, Cross-Site Scripting (XSS), and Layer 7 DDoS threats with sub-millisecond overhead and real-time blocking.",
         techStack: ["Node.js", "Express", "Redis", "Cloudflare API", "Security"],
-        liveLink: "https://github.com/rumonpro",
-        githubLink: "https://github.com/rumonpro",
+        liveLink: "https://from-backend-one.vercel.app",
+        githubLink: "https://github.com/rumonpro/From-backend",
         image: "Assets/5.jpg",
         category: "Cyber Security"
     },
@@ -58,7 +58,7 @@ const DEFAULT_PROJECTS = [
         name: "DevFolio Pro - Interactive Portfolio & CMS",
         description: "State-of-the-art dark theme developer portfolio powered by GPU-accelerated canvas particles, dynamic REST API CMS, JWT authentication, and interactive visitor analytics.",
         techStack: ["HTML5", "CSS3", "JavaScript", "Node.js", "Express"],
-        liveLink: "https://portfolio-frontend-one-theta-46.vercel.app/Index.html",
+        liveLink: "https://portfolio-frontend-one-theta-46.vercel.app",
         githubLink: "https://github.com/rumonpro/Portfolio-Frontend",
         image: "Assets/6.jpg",
         category: "Full Stack"
@@ -68,8 +68,8 @@ const DEFAULT_PROJECTS = [
         name: "Apex Fitness - Subscription & Booking Portal",
         description: "Modern fitness club management web app featuring automated class scheduling, membership recurring billing via Stripe, SMS alerts, and personalized trainer dashboard.",
         techStack: ["React", "Node.js", "MongoDB", "Stripe", "Tailwind"],
-        liveLink: "https://github.com/rumonpro",
-        githubLink: "https://github.com/rumonpro",
+        liveLink: "https://form-frontend-bay.vercel.app",
+        githubLink: "https://github.com/rumonpro/form-Frontend",
         image: "Assets/7.jpg",
         category: "Web Development"
     },
@@ -78,8 +78,8 @@ const DEFAULT_PROJECTS = [
         name: "PassKey Auth - Biometric & FIDO2 Identity Provider",
         description: "Passwordless authentication service implementing WebAuthn Passkeys, TOTP two-factor authentication, device fingerprinting, and automatic brute-force IP rate limiting.",
         techStack: ["TypeScript", "Express", "WebAuthn", "JWT", "MongoDB"],
-        liveLink: "https://github.com/rumonpro",
-        githubLink: "https://github.com/rumonpro",
+        liveLink: "https://2-d-game-bar.vercel.app",
+        githubLink: "https://github.com/rumonpro/2D-Game-Bar",
         image: "Assets/8.jpg",
         category: "Cyber Security"
     }
@@ -156,6 +156,14 @@ function resolveProjectImageUrl(rawUrl) {
     return trimmed;
 }
 
+function formatExternalUrl(rawUrl) {
+    if (!rawUrl || typeof rawUrl !== 'string') return '';
+    const trimmed = rawUrl.trim();
+    if (!trimmed || trimmed === '#') return '';
+    if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) return trimmed;
+    return `https://${trimmed}`;
+}
+
 function createPortfolioCard(project) {
     const card = document.createElement('div');
     card.className = 'portfolio-card';
@@ -173,6 +181,9 @@ function createPortfolioCard(project) {
         ? project.techStack.slice(0, 4).map(tag => `<span>${tag}</span>`).join('')
         : '';
 
+    const liveUrl = formatExternalUrl(project.liveLink);
+    const githubUrl = formatExternalUrl(project.githubLink);
+
     card.innerHTML = `
         <div class="card-image-box">
             <img src="${imageUrl}" alt="${project.name}" onerror="this.src='./Assets/1.jpg'">
@@ -184,20 +195,51 @@ function createPortfolioCard(project) {
             <p>${truncatedDesc}</p>
             ${techTags ? `<div class="project-tags">${techTags}</div>` : ''}
             <div class="project-links">
-                ${project.liveLink ? `<a href="${project.liveLink}" target="_blank" rel="noopener noreferrer" class="project-link" onclick="event.stopPropagation()"><i class="fas fa-external-link-alt"></i> Live Preview</a>` : ''}
-                ${project.githubLink ? `<a href="${project.githubLink}" target="_blank" rel="noopener noreferrer" class="project-link github-link" onclick="event.stopPropagation()"><i class="fab fa-github"></i> GitHub</a>` : ''}
+                <a href="${liveUrl || '#'}" class="project-link project-link-live" aria-label="Live Preview of ${project.name}">
+                    <i class="fas fa-external-link-alt"></i> Live Preview
+                </a>
+                ${githubUrl ? `<a href="${githubUrl}" class="project-link github-link project-link-github" aria-label="GitHub Repository for ${project.name}"><i class="fab fa-github"></i> GitHub</a>` : ''}
             </div>
         </div>
     `;
 
-    // Single click immediately opens modal
+    // Explicitly handle live preview link click with reliable window.open
+    const liveBtn = card.querySelector('.project-link-live');
+    if (liveBtn) {
+        liveBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (liveUrl) {
+                window.open(liveUrl, '_blank', 'noopener,noreferrer');
+                e.preventDefault();
+            } else {
+                // If project does not have an external URL configured, show full details popup
+                e.preventDefault();
+                openProjectModal(project);
+            }
+        });
+    }
+
+    // Explicitly handle github link click with reliable window.open
+    const githubBtn = card.querySelector('.project-link-github');
+    if (githubBtn) {
+        githubBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (githubUrl) {
+                window.open(githubUrl, '_blank', 'noopener,noreferrer');
+                e.preventDefault();
+            }
+        });
+    }
+
+    // Single click anywhere else on card immediately opens details modal
     card.addEventListener('click', (e) => {
-        if (e.target.closest('a')) return;
+        if (e.target.closest('a') || e.target.closest('button')) return;
         openProjectModal(project);
     });
 
     card.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
+            if (e.target.closest('a') || e.target.closest('button')) return;
             e.preventDefault();
             openProjectModal(project);
         }
@@ -233,9 +275,17 @@ function openProjectModal(project) {
         }
     }
 
+    const liveUrl = formatExternalUrl(project.liveLink);
+    const githubUrl = formatExternalUrl(project.githubLink);
+
     if (liveBtn) {
-        if (project.liveLink && project.liveLink !== '#') {
-            liveBtn.href = project.liveLink;
+        if (liveUrl) {
+            liveBtn.href = liveUrl;
+            liveBtn.onclick = (e) => {
+                e.stopPropagation();
+                window.open(liveUrl, '_blank', 'noopener,noreferrer');
+                e.preventDefault();
+            };
             liveBtn.style.display = 'inline-flex';
         } else {
             liveBtn.style.display = 'none';
@@ -243,8 +293,13 @@ function openProjectModal(project) {
     }
 
     if (githubBtn) {
-        if (project.githubLink && project.githubLink !== '#') {
-            githubBtn.href = project.githubLink;
+        if (githubUrl) {
+            githubBtn.href = githubUrl;
+            githubBtn.onclick = (e) => {
+                e.stopPropagation();
+                window.open(githubUrl, '_blank', 'noopener,noreferrer');
+                e.preventDefault();
+            };
             githubBtn.style.display = 'inline-flex';
         } else {
             githubBtn.style.display = 'none';
