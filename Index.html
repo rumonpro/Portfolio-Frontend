@@ -16,7 +16,7 @@
     <!-- Lottie Player (Deferred to prevent render-blocking) -->
     <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js" defer></script>
 
-    <!-- Component CSS -->
+    <!-- Component CSS update-->
     <link rel="stylesheet" href="container/header/header.css">
     <link rel="stylesheet" href="container/hero/hero.css">
     <link rel="stylesheet" href="container/experience/experience.css">
@@ -93,11 +93,18 @@
         }
 
         @media (pointer: coarse) {
+
             .cursor-dot,
             .cursor-outline {
                 display: none !important;
             }
-            body, a, button, input, textarea, select {
+
+            body,
+            a,
+            button,
+            input,
+            textarea,
+            select {
                 cursor: auto !important;
             }
         }
@@ -159,7 +166,7 @@
                         const headerOffset = document.getElementById('main-header')?.offsetHeight || 80;
                         const elementPosition = target.getBoundingClientRect().top;
                         const offsetPosition = elementPosition + window.scrollY - headerOffset;
-                        
+
                         window.scrollTo({
                             top: offsetPosition,
                             behavior: "smooth"
