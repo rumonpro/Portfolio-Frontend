@@ -587,14 +587,14 @@ a.about-contact-pill:focus-visible {
 .tech-skills-rows {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
 }
 
 .tech-skills-row {
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
-    gap: 7px;
+    gap: 9px;
 }
 
 .tech-skill-pill {
@@ -602,13 +602,13 @@ a.about-contact-pill:focus-visible {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    padding: 6px 10px;
+    gap: 8px;
+    padding: 8px 14px;
     border-radius: 50px;
     background: rgba(255, 255, 255, 0.032);
     border: 1px solid rgba(148, 163, 184, 0.16);
     color: #f1f5f9;
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     font-weight: 500;
     white-space: nowrap;
     transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
@@ -631,7 +631,7 @@ a.about-contact-pill:focus-visible {
 .tsp-wix {
     color: #ffffff;
     font-weight: 900;
-    font-size: 1.05rem;
+    font-size: 1.08rem;
     font-family: 'Montserrat', sans-serif;
     letter-spacing: -0.5px;
 }
@@ -653,71 +653,20 @@ a.about-contact-pill:focus-visible {
     font-size: 0.84rem;
 }
 
+.tsp-jetengine-box {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #10b981, #06b6d4);
+    color: #ffffff;
+    font-size: 0.72rem;
+}
+
 .tsp-squareup-box {
     width: 22px;
     height: 22px;
     border-radius: 6px;
     background: #ffffff;
-}
-
-.tsp-webflow-box {
-    width: 22px;
-    height: 22px;
-    border-radius: 6px;
-    background: #146ef5;
-    color: #ffffff;
-    font-weight: 800;
-    font-style: italic;
-    font-size: 0.84rem;
-}
-
-.tsp-wixstudio-box {
-    width: 22px;
-    height: 22px;
-    border-radius: 6px;
-    background: linear-gradient(135deg, #6366f1, #3b82f6);
-    color: #ffffff;
-    font-weight: 800;
-    font-size: 0.68rem;
-}
-
-.tsp-yoast-box {
-    width: 22px;
-    height: 22px;
-    border-radius: 6px;
-    background: #a4286a;
-    color: #ffffff;
-    font-weight: 800;
-    font-size: 0.82rem;
-}
-
-.tsp-acf-box {
-    padding: 3px 5px;
-    height: 22px;
-    border-radius: 6px;
-    background: #00e4bc;
-    color: #0b0c16;
-    font-weight: 800;
-    font-size: 0.64rem;
-}
-
-.tsp-wprocket-box {
-    width: 22px;
-    height: 22px;
-    border-radius: 6px;
-    background: #f56e28;
-    color: #ffffff;
-    font-size: 0.72rem;
-}
-
-.tsp-velo-box {
-    width: 22px;
-    height: 22px;
-    border-radius: 6px;
-    background: linear-gradient(135deg, #ec4899, #8b5cf6);
-    color: #ffffff;
-    font-weight: 800;
-    font-size: 0.82rem;
 }
 
 .tsp-pagefly-box {
@@ -728,68 +677,6 @@ a.about-contact-pill:focus-visible {
     color: #ffffff;
     font-weight: 800;
     font-size: 0.68rem;
-}
-
-.tsp-klaviyo-box {
-    width: 22px;
-    height: 22px;
-    border-radius: 6px;
-    background: #24262b;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    color: #ffffff;
-    font-weight: 800;
-    font-size: 0.8rem;
-}
-
-.tsp-judgeme-box {
-    width: 22px;
-    height: 22px;
-    border-radius: 6px;
-    background: #339999;
-    color: #ffffff;
-    font-size: 0.72rem;
-}
-
-.tsp-gpt-box {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: #10a37f;
-    color: #ffffff;
-    font-size: 0.72rem;
-}
-
-.tsp-gemini-box {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #4285f4, #a855f7);
-    color: #ffffff;
-    font-size: 0.72rem;
-}
-
-.tsp-php-oval {
-    padding: 2px 6px;
-    border-radius: 999px;
-    background: #777bb3;
-    color: #0b0c16;
-    font-weight: 800;
-    font-size: 0.7rem;
-    font-style: italic;
-    letter-spacing: 0.2px;
-}
-
-.tsp-js-box {
-    width: 22px;
-    height: 22px;
-    border-radius: 5px;
-    background: #f7df1e;
-    color: #0b0c16;
-    font-weight: 800;
-    font-size: 0.74rem;
-    align-items: flex-end;
-    justify-content: flex-end;
-    padding: 1px 3px;
 }
 
 /* ==========================================================================
