@@ -140,7 +140,7 @@
             // Parallel component fetching for fast initial render
             await Promise.all(components.map(async (comp) => {
                 try {
-                    const response = await fetch(comp.url);
+                    const response = await fetch(comp.url, { cache: 'no-store' });
                     if (response.ok) {
                         const html = await response.text();
                         const el = document.getElementById(comp.id);
@@ -148,7 +148,7 @@
 
                         if (comp.script) {
                             const script = document.createElement('script');
-                            script.src = comp.script;
+                            script.src = `${comp.script}?v=3`;
                             script.defer = true;
                             document.body.appendChild(script);
                         }
