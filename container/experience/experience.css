@@ -237,9 +237,9 @@ a.about-contact-pill:focus-visible {
 
 .portrait-stage {
     position: relative;
-    width: 460px;
+    width: 500px;
     max-width: 100%;
-    height: 365px;
+    height: 370px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -290,9 +290,9 @@ a.about-contact-pill:focus-visible {
 .float-badge {
     position: absolute;
     z-index: 4;
-    width: 54px;
-    height: 54px;
-    border-radius: 15px;
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
     background: rgba(20, 22, 42, 0.92);
     border: 1px solid rgba(255, 255, 255, 0.15);
     backdrop-filter: blur(10px);
@@ -304,53 +304,89 @@ a.about-contact-pill:focus-visible {
     animation: aboutFloat 5s ease-in-out infinite;
 }
 
+/* Left Arc: WordPress, Wix, Shopify, Squarespace */
 .badge-wp {
-    top: 22px;
-    left: 28px;
+    top: 20px;
+    left: 44px;
     border-radius: 50%;
-    color: #38bdf8;
-    font-size: 2.05rem;
-    background: rgba(15, 23, 42, 0.92);
+    background: rgba(15, 23, 42, 0.94);
     animation-delay: 0s;
 }
 
-.badge-figma {
-    top: 146px;
-    left: 6px;
-    animation-delay: 0.9s;
+.badge-wix {
+    top: 108px;
+    left: 10px;
+    animation-delay: 0.5s;
 }
 
-.badge-woo {
-    top: 28px;
-    right: 20px;
-    width: 64px;
-    height: 48px;
-    background: linear-gradient(135deg, #8b5cf6, #6d28d9);
-    border-color: rgba(196, 181, 253, 0.42);
-    animation-delay: 0.4s;
+.fb-wix-text {
+    color: #ffffff;
+    font-weight: 900;
+    font-size: 1.35rem;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: -0.5px;
+    line-height: 1;
 }
 
-.woo-pill-text {
+.badge-shopify {
+    top: 204px;
+    left: 10px;
+    animation-delay: 1s;
+}
+
+.badge-squarespace {
+    bottom: 20px;
+    left: 44px;
+    animation-delay: 1.5s;
+}
+
+/* Right Arc: Square Up, Webflow, Antigravity, Claude */
+.badge-squareup {
+    top: 20px;
+    right: 44px;
+    animation-delay: 0.3s;
+}
+
+.fb-squareup-box {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.badge-webflow {
+    top: 108px;
+    right: 10px;
+    animation-delay: 0.8s;
+}
+
+.fb-webflow-box {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: #146ef5;
     color: #ffffff;
     font-weight: 800;
-    font-size: 1.08rem;
-    letter-spacing: -0.3px;
+    font-style: italic;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.badge-code {
-    top: 150px;
-    right: 4px;
-    color: #e2e8f0;
-    font-size: 1.18rem;
+.badge-antigravity {
+    top: 204px;
+    right: 10px;
     animation-delay: 1.3s;
 }
 
-.badge-shield {
-    bottom: 24px;
-    right: 24px;
-    color: #3b82f6;
-    font-size: 1.4rem;
-    animation-delay: 0.7s;
+.badge-claude {
+    bottom: 20px;
+    right: 44px;
+    animation-delay: 1.8s;
 }
 
 @keyframes aboutFloat {
@@ -889,30 +925,35 @@ a.about-contact-pill:focus-visible {
     }
 
     .portrait-stage {
-        width: 340px;
-        height: 295px;
+        width: 350px;
+        height: 300px;
     }
 
     .portrait-frame {
-        width: 240px;
-        height: 240px;
+        width: 220px;
+        height: 220px;
     }
 
     .portrait-ring {
-        width: 258px;
-        height: 258px;
+        width: 238px;
+        height: 238px;
     }
 
     .float-badge {
-        width: 44px;
-        height: 44px;
-        border-radius: 12px;
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
     }
 
-    .badge-woo {
-        width: 52px;
-        height: 40px;
-    }
+    .badge-wp { top: 16px; left: 24px; }
+    .badge-wix { top: 86px; left: 4px; }
+    .badge-shopify { top: 164px; left: 4px; }
+    .badge-squarespace { bottom: 16px; left: 24px; }
+
+    .badge-squareup { top: 16px; right: 24px; }
+    .badge-webflow { top: 86px; right: 4px; }
+    .badge-antigravity { top: 164px; right: 4px; }
+    .badge-claude { bottom: 16px; right: 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
