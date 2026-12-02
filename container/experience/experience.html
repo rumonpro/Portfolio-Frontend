@@ -94,7 +94,7 @@
             </div>
         </div>
 
-        <!-- Middle Grid: Experience Timeline (Left) + Core Skills Card (Right) -->
+        <!-- Middle Grid: Experience Timeline (Left) + Technical Skills Card (Right) -->
         <div class="about-middle-grid">
             <!-- Professional Experience Column -->
             <div class="about-experience-col">
@@ -171,65 +171,225 @@
                 </div>
             </div>
 
-            <!-- My Core Skills Card Column -->
+            <!-- Technical Skills Card Column -->
             <div class="about-skills-col">
-                <div class="core-skills-card">
-                    <div class="core-skills-header">
-                        <span class="core-skills-star"><i class="fas fa-star"></i></span>
-                        <h2>My Core Skills</h2>
+                <div class="tech-skills-card">
+                    <div class="tech-skills-pill-header">
+                        <span class="tech-skills-gear"><i class="fas fa-cog"></i></span>
+                        <h2>Technical Skills</h2>
                     </div>
 
-                    <div class="core-skills-grid">
-                        <div class="core-skill-item">
-                            <span class="core-skill-icon skill-wp"><i class="fab fa-wordpress"></i></span>
-                            <span class="core-skill-label">WordPress</span>
+                    <div class="tech-skills-rows">
+                        <!-- Row 1 -->
+                        <div class="tech-skills-row">
+                            <div class="tech-skill-pill">
+                                <span class="tsp-icon">
+                                    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="10.5" fill="#0073aa"/>
+                                        <path fill="#0b0c16" d="M3.2 12c0 3.5 2 6.5 4.9 8L4.1 9.1C3.5 10 3.2 11 3.2 12zm14.7-.4c0-1.1-.4-1.8-.7-2.4-.4-.7-.9-1.3-.9-2 0-.8.6-1.5 1.4-1.5h.1A8.8 8.8 0 0 0 12 3.2c-3 0-5.7 1.5-7.3 3.9h.6c.9 0 2.3-.1 2.3-.1.5 0 .5.7.1.7 0 0-.5.1-1 .1l3.2 9.4 1.9-5.7-1.4-3.7c-.5 0-.9-.1-.9-.1-.5 0-.4-.7.1-.7 0 0 1.4.1 2.3.1.9 0 2.3-.1 2.3-.1.5 0 .5.7.1.7 0 0-.5.1-1 .1l3.1 9.4.9-2.9c.4-1.2.7-2.1.7-2.9zm-5.8 1.2L9.5 20.4c.8.2 1.6.4 2.5.4 1 0 2-.2 2.9-.5l-.1-.1-2.7-7.4zm7.7-4.5c0 .7-.1 1.4-.5 2.4l-2.6 7.5a8.8 8.8 0 0 0 3.1-9.9z"/>
+                                    </svg>
+                                </span>
+                                <span>WordPress</span>
+                            </div>
+
+                            <div class="tech-skill-pill">
+                                <span class="tsp-icon tsp-woo">
+                                    <svg viewBox="0 0 36 24" width="28" height="20" aria-hidden="true">
+                                        <rect x="1" y="2" width="34" height="17" rx="4" fill="#8b5cf6"/>
+                                        <polygon points="18,19 23,19 21,23" fill="#8b5cf6"/>
+                                        <text x="18" y="13.5" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800" font-family="Outfit, sans-serif">woo</text>
+                                    </svg>
+                                </span>
+                                <span>WooCommerce</span>
+                            </div>
+
+                            <div class="tech-skill-pill">
+                                <span class="tsp-icon">
+                                    <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+                                        <path fill="#95bf47" d="M19.2 6.3c-.1-.5-.5-.8-.9-.8h-1.6c-.4-1.4-1.6-2.5-3.1-2.5-.3 0-.6 0-.9.1C12.3 2.4 11.6 2 10.8 2 9.1 2 7.8 3.6 7.4 5.5H5.7c-.4 0-.8.3-.9.8L3.2 20.1c-.1.5.3.9.8.9h15.9c.5 0 .9-.4.8-.9L19.2 6.3zm-5.6-1.8c.7 0 1.4.5 1.7 1.2h-3.4c.3-.7.9-1.2 1.7-1.2z"/>
+                                        <path fill="#5e8e3e" d="M18.3 5.5h-1.6l1.7 15.5h1.5c.5 0 .9-.4.8-.9L19.2 6.3c-.1-.5-.5-.8-.9-.8z"/>
+                                        <path fill="#ffffff" d="M13.3 10.6c-.4-.2-.9-.3-1.4-.3-1 0-1.6.5-1.6 1.2 0 .6.4 1 1.4 1.3.9.3 1.7.7 1.7 1.8 0 1.3-1 2.2-2.6 2.2-.8 0-1.5-.2-2-.5l.4-1.1c.5.3 1.1.4 1.6.4.7 0 1.2-.3 1.2-.9 0-.5-.4-.8-1.3-1.1-1-.3-1.8-.8-1.8-1.9 0-1.2 1-2.1 2.5-2.1.7 0 1.3.1 1.7.4l-.4 1.1z"/>
+                                    </svg>
+                                </span>
+                                <span>Shopify</span>
+                            </div>
+
+                            <div class="tech-skill-pill">
+                                <span class="tsp-icon tsp-wix">W</span>
+                                <span>Wix</span>
+                            </div>
+
+                            <div class="tech-skill-pill">
+                                <span class="tsp-icon">
+                                    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                                        <path d="M5.5 14.5l5.5-5.5c1.4-1.4 3.6-1.4 5 0s1.4 3.6 0 5l-2 2"/>
+                                        <path d="M18.5 9.5L13 15c-1.4 1.4-3.6 1.4-5 0s-1.4-3.6 0-5l2-2"/>
+                                        <path d="M8.5 17.5l7-7"/>
+                                    </svg>
+                                </span>
+                                <span>Squarespace</span>
+                            </div>
                         </div>
 
-                        <div class="core-skill-item">
-                            <span class="core-skill-icon skill-woo"><span>Woo</span></span>
-                            <span class="core-skill-label">WooCommerce</span>
+                        <!-- Row 2 -->
+                        <div class="tech-skills-row">
+                            <div class="tech-skill-pill">
+                                <span class="tsp-icon tsp-elementor-box">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="#ffffff" aria-hidden="true">
+                                        <rect x="3" y="4" width="3.6" height="16" rx="0.8"/>
+                                        <rect x="9.5" y="4" width="11.5" height="3.2" rx="0.8"/>
+                                        <rect x="9.5" y="10.4" width="11.5" height="3.2" rx="0.8"/>
+                                        <rect x="9.5" y="16.8" width="11.5" height="3.2" rx="0.8"/>
+                                    </svg>
+                                </span>
+                                <span>Elementor</span>
+                            </div>
+
+                            <div class="tech-skill-pill">
+                                <span class="tsp-icon tsp-butenarge-box">B</span>
+                                <span>Butenarge</span>
+                            </div>
+
+                            <div class="tech-skill-pill">
+                                <span class="tsp-icon tsp-squareup-box">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                                        <rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="#0b0c16" stroke-width="3.2"/>
+                                        <rect x="9" y="9" width="6" height="6" rx="1.2" fill="#0b0c16"/>
+                                    </svg>
+                                </span>
+                                <span>Square Up</span>
+                            </div>
+
+                            <div class="tech-skill-pill">
+                                <span class="tsp-icon tsp-webflow-box">W</span>
+                                <span>Webflow</span>
+                            </div>
+
+                            <div class="tech-skill-pill">
+                                <span class="tsp-icon">
+                                    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                                        <polygon points="12,1.5 15.2,8.1 22.5,9.2 17.2,14.3 18.5,21.5 12,18.1 5.5,21.5 6.8,14.3 1.5,9.2 8.8,8.1" fill="#ff5722"/>
+                                        <text x="12" y="15.2" text-anchor="middle" fill="#181926" font-size="9.5" font-weight="900" font-family="Outfit, sans-serif">A</text>
+                                    </svg>
+                                </span>
+                                <span>Antigravity</span>
+                            </div>
                         </div>
 
-                        <div class="core-skill-item">
-                            <span class="core-skill-icon skill-elementor">
-                                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
-                                    <rect x="3" y="4" width="3.5" height="16" rx="1"/>
-                                    <rect x="9.5" y="4" width="11.5" height="3.2" rx="1"/>
-                                    <rect x="9.5" y="10.4" width="11.5" height="3.2" rx="1"/>
-                                    <rect x="9.5" y="16.8" width="11.5" height="3.2" rx="1"/>
-                                </svg>
-                            </span>
-                            <span class="core-skill-label">Elementor</span>
+                        <!-- Row 3 -->
+                        <div class="tech-skills-row">
+                            <div class="tech-skill-pill">
+                                <span class="tsp-icon">
+                                    <svg viewBox="0 0 24 24" width="21" height="21" stroke="#ea580c" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+                                        <line x1="12" y1="2.5" x2="12" y2="21.5"/>
+                                        <line x1="2.5" y1="12" x2="21.5" y2="12"/>
+                                        <line x1="5.3" y1="5.3" x2="18.7" y2="18.7"/>
+                                        <line x1="18.7" y1="5.3" x2="5.3" y2="18.7"/>
+                                        <line x1="8.2" y1="3.2" x2="15.8" y2="20.8"/>
+                                        <line x1="20.8" y1="8.2" x2="3.2" y2="15.8"/>
+                                    </svg>
+                                </span>
+                                <span>Claude</span>
+                            </div>
+
+                            <div class="tech-skill-pill">
+                                <span class="tsp-icon tsp-php-oval">PHP</span>
+                                <span>PHP</span>
+                            </div>
+
+                            <div class="tech-skill-pill">
+                                <span class="tsp-icon">
+                                    <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+                                        <path fill="#e34f26" d="M3 2l1.6 18L12 22l7.4-2L21 2H3z"/>
+                                        <path fill="#ef652a" d="M12 3.5v17l6-1.6L19.3 3.5H12z"/>
+                                        <path fill="#ffffff" d="M7.2 7h9.6l-.3 2.5H9.8l.2 2.4h6.3l-.6 5.6-3.7 1.1-3.7-1.1-.2-2.6h2.4l.1 1.1 1.4.4 1.4-.4.2-2H7.6L7.2 7z"/>
+                                    </svg>
+                                </span>
+                                <span>HTML5</span>
+                            </div>
+
+                            <div class="tech-skill-pill">
+                                <span class="tsp-icon">
+                                    <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+                                        <path fill="#1572b6" d="M3 2l1.6 18L12 22l7.4-2L21 2H3z"/>
+                                        <path fill="#33a9dc" d="M12 3.5v17l6-1.6L19.3 3.5H12z"/>
+                                        <path fill="#ffffff" d="M7.3 7h9.4l-.3 2.4H12l3.9 1.6-.5 5.4-3.4 1-3.4-1-.2-2.4h2.3l.1 1 1.2.4 1.2-.4.2-1.8H8.1l.2-2.2h4.2l.1-1.6H7.5L7.3 7z"/>
+                                    </svg>
+                                </span>
+                                <span>CSS3</span>
+                            </div>
+
+                            <div class="tech-skill-pill">
+                                <span class="tsp-icon tsp-js-box">JS</span>
+                                <span>JavaScript</span>
+                            </div>
                         </div>
 
-                        <div class="core-skill-item">
-                            <span class="core-skill-icon skill-webdev"><i class="fas fa-code"></i></span>
-                            <span class="core-skill-label">Web<br>Development</span>
-                        </div>
+                        <!-- Row 4 -->
+                        <div class="tech-skills-row">
+                            <div class="tech-skill-pill">
+                                <span class="tsp-icon">
+                                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#38bdf8" stroke-width="1.3" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="2.1" fill="#38bdf8"/>
+                                        <ellipse cx="12" cy="12" rx="10" ry="3.8"/>
+                                        <ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(60 12 12)"/>
+                                        <ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(120 12 12)"/>
+                                    </svg>
+                                </span>
+                                <span>React</span>
+                            </div>
 
-                        <div class="core-skill-item">
-                            <span class="core-skill-icon skill-python">
-                                <svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true">
-                                    <path fill="#3776ab" d="M23.6 4c-9.9 0-9.3 4.3-9.3 4.3v4.5h9.5v1.3H10.5S4 13.4 4 23.6s5.7 9.9 5.7 9.9h3.4v-4.8s-.2-5.7 5.6-5.7h9.4s5.3.1 5.3-5.1V9.3S34.2 4 23.6 4zm-5.2 3.1a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4z"/>
-                                    <path fill="#ffd343" d="M24.4 44c9.9 0 9.3-4.3 9.3-4.3v-4.5h-9.5v-1.3h13.3S44 34.6 44 24.4s-5.7-9.9-5.7-9.9h-3.4v4.8s.2 5.7-5.6 5.7h-9.4s-5.3-.1-5.3 5.1v8.6S13.8 44 24.4 44zm5.2-3.1a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4z"/>
-                                </svg>
-                            </span>
-                            <span class="core-skill-label">Python</span>
-                        </div>
+                            <div class="tech-skill-pill">
+                                <span class="tsp-icon">
+                                    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                                        <path d="M5 10c1.5 5 6.5 8 12.5 7"/>
+                                        <path d="M9 7c1.2 4 5.2 6.5 10 5.6"/>
+                                        <path d="M13.5 4.5c.9 2.8 3.6 4.5 7 3.8"/>
+                                    </svg>
+                                </span>
+                                <span>jQuery</span>
+                            </div>
 
-                        <div class="core-skill-item">
-                            <span class="core-skill-icon skill-cyber"><i class="fas fa-shield-alt"></i></span>
-                            <span class="core-skill-label">Cybersecurity</span>
-                        </div>
+                            <div class="tech-skill-pill">
+                                <span class="tsp-icon">
+                                    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M4 17c2-4 5-9 9-10 2.5-.6 4.8.4 6 2.5-1.5 0-2.5.6-3.2 1.6 1.2 1.2 2 3 2.5 5.4-1.5-1-3-1.4-4.5-1.2-1.8 1.5-3.4 2-5.2 1.7"/>
+                                        <circle cx="14.5" cy="9.2" r="0.6" fill="#e2e8f0"/>
+                                    </svg>
+                                </span>
+                                <span>MySQL</span>
+                            </div>
 
-                        <div class="core-skill-item">
-                            <span class="core-skill-icon skill-server"><i class="fas fa-server"></i></span>
-                            <span class="core-skill-label">Server<br>Management</span>
-                        </div>
+                            <div class="tech-skill-pill">
+                                <span class="tsp-icon">
+                                    <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+                                        <rect x="4" y="4" width="16" height="16" rx="2.5" transform="rotate(45 12 12)" fill="#f05032"/>
+                                        <circle cx="12" cy="8.5" r="1.4" fill="#0b0c16"/>
+                                        <circle cx="12" cy="15.5" r="1.4" fill="#0b0c16"/>
+                                        <circle cx="15.5" cy="12" r="1.4" fill="#0b0c16"/>
+                                        <line x1="12" y1="8.5" x2="12" y2="15.5" stroke="#0b0c16" stroke-width="1.6"/>
+                                        <line x1="12" y1="8.5" x2="15.5" y2="12" stroke="#0b0c16" stroke-width="1.6"/>
+                                    </svg>
+                                </span>
+                                <span>Git</span>
+                            </div>
 
-                        <div class="core-skill-item">
-                            <span class="core-skill-icon skill-pm"><i class="fas fa-users"></i></span>
-                            <span class="core-skill-label">Project<br>Management</span>
+                            <div class="tech-skill-pill">
+                                <span class="tsp-icon">
+                                    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                                        <rect x="6" y="7" width="2.5" height="2.2" fill="#38bdf8"/>
+                                        <rect x="9.2" y="7" width="2.5" height="2.2" fill="#38bdf8"/>
+                                        <rect x="12.4" y="7" width="2.5" height="2.2" fill="#38bdf8"/>
+                                        <rect x="9.2" y="4.2" width="2.5" height="2.2" fill="#38bdf8"/>
+                                        <rect x="6" y="9.8" width="2.5" height="2.2" fill="#38bdf8"/>
+                                        <rect x="9.2" y="9.8" width="2.5" height="2.2" fill="#38bdf8"/>
+                                        <rect x="12.4" y="9.8" width="2.5" height="2.2" fill="#38bdf8"/>
+                                        <rect x="15.6" y="9.8" width="2.5" height="2.2" fill="#38bdf8"/>
+                                        <path fill="#2496ed" d="M21.8 12.6c-.6-.4-1.8-.5-2.6-.3-.2-1-.9-1.8-1.7-2.4l-.4-.3-.3.4c-.4.7-.5 1.7-.2 2.4-.5.3-1.3.5-2 .5H2.8c-.2 1.6.1 3.7 1.3 5.1 1.4 1.6 3.5 2.4 6.2 2.4 5.9 0 10.2-2.7 12.2-7.6.7 0 2.1.1 2.9-1.2l.2-.3-.8-.7z"/>
+                                    </svg>
+                                </span>
+                                <span>Docker</span>
+                            </div>
                         </div>
                     </div>
                 </div>
