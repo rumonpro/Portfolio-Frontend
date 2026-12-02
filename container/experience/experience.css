@@ -67,17 +67,20 @@
 }
 
 /* ==========================================================================
-   Top Hero Split: Intro (Left) + Portrait & Floating Badges (Right)
+   Main Two-Column Grid Layout
    ========================================================================== */
-.about-top-grid {
+.about-main-grid {
     display: grid;
-    grid-template-columns: 1fr 1.04fr;
-    align-items: center;
-    gap: 28px;
-    margin-bottom: 14px;
+    grid-template-columns: 1.02fr 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 32px;
+    row-gap: 14px;
+    align-items: start;
 }
 
 .about-intro-col {
+    grid-column: 1;
+    grid-row: 1;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -218,6 +221,9 @@ a.about-contact-pill:hover {
 
 /* Portrait Stage */
 .about-portrait-col {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -350,18 +356,10 @@ a.about-contact-pill:hover {
     }
 }
 
-/* ==========================================================================
-   Middle Grid: Professional Experience (Left) + Technical Skills (Right)
-   ========================================================================== */
-.about-middle-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.04fr;
-    gap: 28px;
-    align-items: stretch;
-}
-
 /* Professional Experience Column */
 .about-experience-col {
+    grid-column: 1;
+    grid-row: 2;
     display: flex;
     flex-direction: column;
 }
@@ -492,9 +490,12 @@ a.about-contact-pill:hover {
 
 /* Technical Skills Card */
 .about-skills-col {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
+    justify-content: flex-start;
 }
 
 .tech-skills-card {
@@ -502,12 +503,12 @@ a.about-contact-pill:hover {
     background: linear-gradient(160deg, rgba(16, 18, 44, 0.94), rgba(10, 12, 30, 0.98));
     border: 1px solid rgba(99, 102, 241, 0.35);
     border-radius: 20px;
-    padding: 36px 16px 20px;
+    padding: 32px 18px 18px;
     margin-top: 22px;
-    height: calc(100% - 22px);
+    height: auto;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55), 0 0 28px rgba(99, 102, 241, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
@@ -544,26 +545,28 @@ a.about-contact-pill:hover {
 .tech-skills-rows {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 9px;
 }
 
 .tech-skills-row {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
 }
 
 .tech-skill-pill {
+    flex: 1 1 auto;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 7px;
-    padding: 6px 12px 6px 9px;
+    padding: 7px 12px;
     border-radius: 50px;
     background: rgba(255, 255, 255, 0.032);
     border: 1px solid rgba(148, 163, 184, 0.16);
     color: #f1f5f9;
-    font-size: 0.81rem;
+    font-size: 0.84rem;
     font-weight: 500;
     white-space: nowrap;
     transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
@@ -771,10 +774,31 @@ a.about-contact-pill:hover {
 /* ==========================================================================
    Responsive Design
    ========================================================================== */
+@media (max-width: 1360px) and (min-width: 1181px) {
+    .tech-skills-row {
+        gap: 6px;
+    }
+
+    .tech-skill-pill {
+        padding: 6px 9px;
+        font-size: 0.77rem;
+        gap: 5px;
+    }
+}
+
 @media (max-width: 1180px) {
-    .about-top-grid,
-    .about-middle-grid {
+    .about-main-grid {
         grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .about-intro-col,
+    .about-portrait-col,
+    .about-experience-col,
+    .about-skills-col {
+        grid-column: auto;
+        grid-row: auto;
+        align-self: stretch;
     }
 
     .about-portrait-col {
@@ -832,12 +856,18 @@ a.about-contact-pill:hover {
     }
 
     .tech-skills-card {
-        padding: 36px 14px 18px;
+        padding: 34px 14px 18px;
+    }
+
+    .tech-skills-row {
+        flex-wrap: wrap;
     }
 
     .tech-skill-pill {
-        font-size: 0.78rem;
-        padding: 5px 11px 5px 8px;
+        flex: 0 1 auto;
+        justify-content: flex-start;
+        font-size: 0.8rem;
+        padding: 6px 12px 6px 9px;
     }
 
     .edu-entries-grid {
