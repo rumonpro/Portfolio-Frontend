@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard | Portfolio</title>
     <link rel="icon" type="image/png" href="../Assets/fav icon.png">
-    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="stylesheet" href="style.css?v=7">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script>
         // Auth Guard
@@ -30,6 +30,9 @@
                 <a href="#" class="nav-item" data-page="projects">
                     <i class="fas fa-project-diagram"></i> Manage Projects
                 </a>
+                <a href="#" class="nav-item" data-page="categories">
+                    <i class="fas fa-tags"></i> Categories
+                </a>
                 <a href="../Index.html" target="_blank" rel="noopener noreferrer" class="nav-item external-nav">
                     <i class="fas fa-external-link-alt"></i> View Portfolio
                 </a>
@@ -48,6 +51,7 @@
                 </div>
             </header>
 
+            <!-- Home Overview -->
             <section id="home-section" class="content-section active">
                 <div class="stats-grid">
                     <div class="stat-card">
@@ -55,6 +59,13 @@
                         <div class="stat-info">
                             <h3 id="project-count">0</h3>
                             <p>Total Projects</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-tags"></i></div>
+                        <div class="stat-info">
+                            <h3 id="category-count">0</h3>
+                            <p>Total Categories</p>
                         </div>
                     </div>
                     <div class="stat-card">
@@ -67,29 +78,50 @@
                 </div>
                 <div class="welcome-card">
                     <h2>Welcome back, Admin!</h2>
-                    <p>Upload, edit, and manage your portfolio projects cleanly from here.</p>
+                    <p>Upload projects and manage categories &amp; subcategories — everything syncs automatically to your Home and Portfolio pages.</p>
                 </div>
             </section>
 
+            <!-- Manage Projects -->
             <section id="projects-section" class="content-section">
                 <div class="dashboard-grid">
                     <div class="form-container">
                         <h3 id="project-form-title"><i class="fas fa-upload"></i> Upload New Project</h3>
                         <form id="project-form" novalidate>
+                            <div class="form-group">
+                                <label for="project-name">Project Name</label>
+                                <input type="text" id="project-name" placeholder="Enter project name" required>
+                            </div>
                             <div class="form-row">
                                 <div class="form-group">
-                                    <label for="project-name">Project Name</label>
-                                    <input type="text" id="project-name" placeholder="Enter project name" required>
+                                    <div class="label-row">
+                                        <label for="project-category">Category</label>
+                                        <button type="button" class="quick-add-trigger" id="quick-add-category-btn" title="Create new category">
+                                            <i class="fas fa-plus"></i> New
+                                        </button>
+                                    </div>
+                                    <select id="project-category"></select>
+                                    <div class="quick-add-box" id="quick-category-box">
+                                        <input type="text" id="quick-category-input" placeholder="New category name...">
+                                        <button type="button" class="btn btn-primary" id="quick-category-save">Add</button>
+                                        <button type="button" class="btn" id="quick-category-cancel" style="background:#262635;color:#fff;">&times;</button>
+                                    </div>
                                 </div>
                                 <div class="form-group">
-                                    <label for="project-category">Category</label>
-                                    <select id="project-category">
-                                        <option value="CMS & E-Commerce">CMS &amp; E-Commerce</option>
-                                        <option value="Web Development">Web Development</option>
-                                        <option value="Full Stack">Full Stack</option>
-                                        <option value="Cyber Security">Cyber Security</option>
-                                        <option value="General">General</option>
+                                    <div class="label-row">
+                                        <label for="project-subcategory">Sub Category</label>
+                                        <button type="button" class="quick-add-trigger" id="quick-add-subcategory-btn" title="Create new sub category">
+                                            <i class="fas fa-plus"></i> New
+                                        </button>
+                                    </div>
+                                    <select id="project-subcategory">
+                                        <option value="">-- None --</option>
                                     </select>
+                                    <div class="quick-add-box" id="quick-subcategory-box">
+                                        <input type="text" id="quick-subcategory-input" placeholder="New subcategory name...">
+                                        <button type="button" class="btn btn-primary" id="quick-subcategory-save">Add</button>
+                                        <button type="button" class="btn" id="quick-subcategory-cancel" style="background:#262635;color:#fff;">&times;</button>
+                                    </div>
                                 </div>
                             </div>
                             <div class="form-group">
@@ -155,7 +187,7 @@
                                 <tr>
                                     <th>Image</th>
                                     <th>Project Name</th>
-                                    <th>Category</th>
+                                    <th>Category &amp; Sub</th>
                                     <th>Links</th>
                                     <th>Actions</th>
                                 </tr>
@@ -169,10 +201,71 @@
                     </div>
                 </div>
             </section>
+
+            <!-- Manage Categories & Subcategories -->
+            <section id="categories-section" class="content-section">
+                <div class="form-container">
+                    <h3 id="category-form-title"><i class="fas fa-plus-circle"></i> Create New Category</h3>
+                    <form id="category-form" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cat-name">Category Name</label>
+                                <input type="text" id="cat-name" placeholder="e.g. CMS & E-Commerce, WordPress, Shopify" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cat-subcategories">Sub Categories (comma separated)</label>
+                                <input type="text" id="cat-subcategories" placeholder="e.g. Elementor, WooCommerce, JetEngine">
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button type="submit" class="btn btn-primary" id="category-submit">Create Category</button>
+                            <button type="button" class="btn" id="category-cancel-edit" style="display: none; background: #333; color: white; padding: 0.8rem 1.5rem; border-radius: 50px;">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="data-list-container">
+                    <h3>All Categories &amp; Sub Categories</h3>
+                    <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 0.35rem;">
+                        Any category or subcategory you add, edit, or delete here updates automatically on your Home and Portfolio pages.
+                    </p>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Category Name</th>
+                                    <th>Sub Categories</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="category-list">
+                                <tr>
+                                    <td colspan="3">Loading categories...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
         </main>
     </div>
 
-    <script src="script.js?v=6"></script>
+    <!-- Subcategory Rename / Add Modal -->
+    <div class="modal-overlay" id="sub-modal">
+        <div class="modal-card">
+            <h3 id="sub-modal-title"><i class="fas fa-tag"></i> Edit Sub Category</h3>
+            <div class="form-group" style="margin-bottom: 0;">
+                <label for="sub-modal-input" id="sub-modal-label">Sub Category Name</label>
+                <input type="text" id="sub-modal-input" placeholder="Enter subcategory name">
+            </div>
+            <div class="modal-card-actions">
+                <button type="button" class="btn" id="sub-modal-cancel" style="background:#2b2b3d;color:#fff;padding:0.65rem 1.25rem;">Cancel</button>
+                <button type="button" class="btn btn-primary" id="sub-modal-save" style="padding:0.65rem 1.4rem;">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=7"></script>
 </body>
 
 </html>

@@ -22,7 +22,108 @@
 /* Header */
 .portfolio-header {
     text-align: center;
-    margin-bottom: 70px;
+    margin-bottom: 40px;
+}
+
+/* Dynamic Category & Subcategory Filters (shared by Home & Portfolio pages) */
+.home-portfolio-filters {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 42px;
+    padding: 0 20px;
+}
+
+.home-portfolio-filters .category-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.home-portfolio-filters .filter-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #b4b5c6;
+    padding: 9px 20px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.home-portfolio-filters .filter-btn:hover {
+    background: rgba(176, 87, 213, 0.16);
+    border-color: #b057d5;
+    color: #ffffff;
+}
+
+.home-portfolio-filters .filter-btn.active {
+    background: linear-gradient(135deg, #b057d5, #ff8453);
+    border-color: transparent;
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(176, 87, 213, 0.35);
+}
+
+.subcategory-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.home-portfolio-filters .subcategory-filters {
+    justify-content: center;
+}
+
+.subfilter-btn {
+    background: rgba(176, 87, 213, 0.08);
+    border: 1px solid rgba(176, 87, 213, 0.28);
+    color: #d6b6ec;
+    padding: 6px 15px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.subfilter-btn:hover {
+    background: rgba(176, 87, 213, 0.22);
+    border-color: #b057d5;
+    color: #ffffff;
+}
+
+.subfilter-btn.active {
+    background: #b057d5;
+    border-color: #b057d5;
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(176, 87, 213, 0.35);
+}
+
+.card-meta-tags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+    position: relative;
+    z-index: 2;
+}
+
+.card-subcategory-tag {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    color: #d896ff;
+    background: rgba(176, 87, 213, 0.14);
+    border: 1px solid rgba(176, 87, 213, 0.3);
+    padding: 2px 9px;
+    border-radius: 50px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    line-height: 1.3;
 }
 
 .portfolio-title {
@@ -103,7 +204,7 @@
     text-transform: uppercase;
     color: #ff8453;
     font-weight: 700;
-    margin-bottom: 4px;
+    margin-bottom: 0;
     letter-spacing: 0.5px;
     display: inline-block;
     line-height: 1.2;

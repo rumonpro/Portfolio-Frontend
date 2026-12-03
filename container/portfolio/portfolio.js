@@ -2,6 +2,13 @@
 var IS_LOCAL_ENV = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
 var BACKEND_BASE_URL = IS_LOCAL_ENV ? "http://localhost:5000" : "https://portfolio-backend-h88g.vercel.app";
 var PROJECTS_CACHE_KEY = "rumon_projects_cache_v1";
+var CATEGORIES_CACHE_KEY = "rumon_categories_cache_v1";
+
+var homeAllProjects = [];
+var homeAllCategories = [];
+var homeCurrentCategory = 'all';
+var homeCurrentSubCategory = 'all';
+var homeFiltersBound = false;
 
 function escapePortfolioHtml(str) {
     return String(str ?? '')
@@ -12,9 +19,9 @@ function escapePortfolioHtml(str) {
         .replace(/'/g, '&#39;');
 }
 
-function readCachedProjects() {
+function readPortfolioCache(key) {
     try {
-        const raw = localStorage.getItem(PROJECTS_CACHE_KEY);
+        const raw = localStorage.getItem(key);
         if (!raw) return null;
         const parsed = JSON.parse(raw);
         return Array.isArray(parsed?.data) ? parsed.data : null;
@@ -23,21 +30,28 @@ function readCachedProjects() {
     }
 }
 
-function writeCachedProjects(projects) {
+function writePortfolioCache(key, list) {
     try {
-        localStorage.setItem(PROJECTS_CACHE_KEY, JSON.stringify({
+        localStorage.setItem(key, JSON.stringify({
             ts: Date.now(),
-            data: Array.isArray(projects) ? projects : []
+            data: Array.isArray(list) ? list : []
         }));
     } catch (e) {
-        try { localStorage.removeItem(PROJECTS_CACHE_KEY); } catch (_) {}
+        try { localStorage.removeItem(key); } catch (_) {}
     }
 }
 
 function getProjectsFingerprint(projects) {
     if (!Array.isArray(projects)) return '';
-    return projects.slice(0, 8).map(p =>
-        `${p._id}|${p.name}|${p.category}|${p.description}|${p.liveLink}|${p.githubLink}|${(p.techStack || []).join(',')}|${(p.image || '').length}|${p.updatedAt || ''}`
+    return projects.map(p =>
+        `${p._id}|${p.name}|${p.category}|${p.subCategory || ''}|${p.description}|${p.liveLink}|${p.githubLink}|${(p.techStack || []).join(',')}|${(p.image || '').length}|${p.updatedAt || ''}`
+    ).join('||');
+}
+
+function getCategoriesFingerprint(categories) {
+    if (!Array.isArray(categories)) return '';
+    return categories.map(c =>
+        `${c._id}|${c.name}|${(c.subCategories || []).join(',')}`
     ).join('||');
 }
 
@@ -45,12 +59,8 @@ async function fetchProjects() {
     if (window.__projectsPrefetchPromise) {
         const prefetched = await window.__projectsPrefetchPromise;
         window.__projectsPrefetchPromise = null;
-        if (Array.isArray(prefetched)) {
-            return prefetched;
-        }
-        if (prefetched && prefetched.__error) {
-            throw prefetched.__error;
-        }
+        if (Array.isArray(prefetched)) return prefetched;
+        if (prefetched && prefetched.__error) throw prefetched.__error;
     }
 
     const controller = new AbortController();
@@ -60,9 +70,7 @@ async function fetchProjects() {
             cache: 'no-store',
             signal: controller.signal
         });
-        if (!res.ok) {
-            throw new Error(`Failed to fetch projects (${res.status})`);
-        }
+        if (!res.ok) throw new Error(`Failed to fetch projects (${res.status})`);
         const data = await res.json();
         return Array.isArray(data) ? data : [];
     } finally {
@@ -70,15 +78,164 @@ async function fetchProjects() {
     }
 }
 
-function renderProjectsGrid(portfolioGrid, rawProjects) {
-    const projects = rawProjects.slice(0, 8);
+async function fetchCategories() {
+    if (window.__categoriesPrefetchPromise) {
+        const prefetched = await window.__categoriesPrefetchPromise;
+        window.__categoriesPrefetchPromise = null;
+        if (Array.isArray(prefetched)) return prefetched;
+    }
 
-    if (projects.length === 0) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+    try {
+        const res = await fetch(`${BACKEND_BASE_URL}/api/categories`, {
+            cache: 'no-store',
+            signal: controller.signal
+        });
+        if (!res.ok) return [];
+        const data = await res.json();
+        return Array.isArray(data) ? data : [];
+    } catch (e) {
+        return [];
+    } finally {
+        clearTimeout(timeoutId);
+    }
+}
+
+function getMergedHomeCategories() {
+    const map = new Map();
+    homeAllCategories.forEach(cat => {
+        if (!cat?.name) return;
+        const key = cat.name.toLowerCase();
+        map.set(key, {
+            name: cat.name,
+            subCategories: Array.isArray(cat.subCategories) ? [...cat.subCategories] : []
+        });
+    });
+
+    // Include any category/subcategory present on projects so nothing is ever hidden
+    homeAllProjects.forEach(proj => {
+        const catName = (proj?.category || '').trim();
+        if (!catName) return;
+        const key = catName.toLowerCase();
+        if (!map.has(key)) {
+            map.set(key, { name: catName, subCategories: [] });
+        }
+        const subName = (proj?.subCategory || '').trim();
+        if (subName) {
+            const entry = map.get(key);
+            if (!entry.subCategories.some(s => s.toLowerCase() === subName.toLowerCase())) {
+                entry.subCategories.push(subName);
+            }
+        }
+    });
+
+    return Array.from(map.values());
+}
+
+function renderHomeFilters() {
+    const catWrap = document.getElementById('homeCategoryFilters');
+    const subWrap = document.getElementById('homeSubCategoryFilters');
+    if (!catWrap || !subWrap) return;
+
+    const merged = getMergedHomeCategories();
+    if (homeCurrentCategory !== 'all' && !merged.some(c => c.name.toLowerCase() === homeCurrentCategory.toLowerCase())) {
+        homeCurrentCategory = 'all';
+        homeCurrentSubCategory = 'all';
+    }
+
+    const catButtons = [
+        `<button type="button" class="filter-btn ${homeCurrentCategory === 'all' ? 'active' : ''}" data-category="all">All Projects</button>`
+    ];
+    merged.forEach(cat => {
+        const isActive = homeCurrentCategory !== 'all' && cat.name.toLowerCase() === homeCurrentCategory.toLowerCase();
+        catButtons.push(
+            `<button type="button" class="filter-btn ${isActive ? 'active' : ''}" data-category="${escapePortfolioHtml(cat.name)}">${escapePortfolioHtml(cat.name)}</button>`
+        );
+    });
+    catWrap.innerHTML = catButtons.join('');
+
+    // Render Subcategory pills when a specific category with subcategories is active
+    if (homeCurrentCategory === 'all') {
+        subWrap.style.display = 'none';
+        subWrap.innerHTML = '';
+    } else {
+        const activeCat = merged.find(c => c.name.toLowerCase() === homeCurrentCategory.toLowerCase());
+        const subs = activeCat?.subCategories || [];
+        if (subs.length === 0) {
+            subWrap.style.display = 'none';
+            subWrap.innerHTML = '';
+            homeCurrentSubCategory = 'all';
+        } else {
+            if (homeCurrentSubCategory !== 'all' && !subs.some(s => s.toLowerCase() === homeCurrentSubCategory.toLowerCase())) {
+                homeCurrentSubCategory = 'all';
+            }
+            const subButtons = [
+                `<button type="button" class="subfilter-btn ${homeCurrentSubCategory === 'all' ? 'active' : ''}" data-subcategory="all">All ${escapePortfolioHtml(activeCat.name)}</button>`
+            ];
+            subs.forEach(sub => {
+                const isSubActive = homeCurrentSubCategory !== 'all' && sub.toLowerCase() === homeCurrentSubCategory.toLowerCase();
+                subButtons.push(
+                    `<button type="button" class="subfilter-btn ${isSubActive ? 'active' : ''}" data-subcategory="${escapePortfolioHtml(sub)}">${escapePortfolioHtml(sub)}</button>`
+                );
+            });
+            subWrap.innerHTML = subButtons.join('');
+            subWrap.style.display = 'flex';
+        }
+    }
+
+    if (!homeFiltersBound) {
+        homeFiltersBound = true;
+        catWrap.addEventListener('click', (e) => {
+            const btn = e.target.closest('.filter-btn');
+            if (!btn) return;
+            homeCurrentCategory = btn.getAttribute('data-category') || 'all';
+            homeCurrentSubCategory = 'all';
+            renderHomeFilters();
+            renderHomeFilteredProjects();
+        });
+
+        subWrap.addEventListener('click', (e) => {
+            const btn = e.target.closest('.subfilter-btn');
+            if (!btn) return;
+            homeCurrentSubCategory = btn.getAttribute('data-subcategory') || 'all';
+            renderHomeFilters();
+            renderHomeFilteredProjects();
+        });
+    }
+}
+
+function renderHomeFilteredProjects() {
+    const portfolioGrid = document.getElementById('portfolioGrid');
+    if (!portfolioGrid) return;
+
+    if (homeAllProjects.length === 0) {
         portfolioGrid.innerHTML = `
             <div class="portfolio-empty">
                 <i class="fas fa-folder-open"></i>
                 <h3>No Projects Uploaded Yet</h3>
                 <p>Projects added from the Admin Dashboard will appear here automatically.</p>
+            </div>
+        `;
+        return;
+    }
+
+    const filtered = homeAllProjects.filter(project => {
+        const catMatch = homeCurrentCategory === 'all' ||
+            (project.category && project.category.toLowerCase() === homeCurrentCategory.toLowerCase());
+        const subMatch = homeCurrentSubCategory === 'all' ||
+            (project.subCategory && project.subCategory.toLowerCase() === homeCurrentSubCategory.toLowerCase());
+        return catMatch && subMatch;
+    });
+
+    const projects = filtered.slice(0, 8);
+
+    if (projects.length === 0) {
+        portfolioGrid.innerHTML = `
+            <div class="portfolio-empty">
+                <i class="fas fa-folder-open"></i>
+                <h3>No Projects in This Category Yet</h3>
+                <p>Select another category or upload a project from the Admin Dashboard.</p>
             </div>
         `;
         return;
@@ -100,23 +257,47 @@ async function loadProjects() {
     const portfolioGrid = document.getElementById('portfolioGrid');
     if (!portfolioGrid) return;
 
-    let renderedFingerprint = null;
-    const cached = readCachedProjects();
-    if (cached !== null) {
-        renderProjectsGrid(portfolioGrid, cached);
-        renderedFingerprint = getProjectsFingerprint(cached);
+    let renderedProjFp = null;
+    let renderedCatFp = null;
+
+    const cachedCats = readPortfolioCache(CATEGORIES_CACHE_KEY);
+    if (cachedCats !== null) {
+        homeAllCategories = cachedCats;
+        renderedCatFp = getCategoriesFingerprint(cachedCats);
+    }
+
+    const cachedProjs = readPortfolioCache(PROJECTS_CACHE_KEY);
+    if (cachedProjs !== null) {
+        homeAllProjects = cachedProjs;
+        renderedProjFp = getProjectsFingerprint(cachedProjs);
+        renderHomeFilters();
+        renderHomeFilteredProjects();
+    } else if (cachedCats !== null) {
+        renderHomeFilters();
     }
 
     try {
-        const freshProjects = await fetchProjects();
-        writeCachedProjects(freshProjects);
-        const freshFingerprint = getProjectsFingerprint(freshProjects);
-        if (renderedFingerprint === null || freshFingerprint !== renderedFingerprint) {
-            renderProjectsGrid(portfolioGrid, freshProjects);
+        const [freshCategories, freshProjects] = await Promise.all([
+            fetchCategories(),
+            fetchProjects()
+        ]);
+
+        writePortfolioCache(CATEGORIES_CACHE_KEY, freshCategories);
+        writePortfolioCache(PROJECTS_CACHE_KEY, freshProjects);
+
+        const freshCatFp = getCategoriesFingerprint(freshCategories);
+        const freshProjFp = getProjectsFingerprint(freshProjects);
+
+        homeAllCategories = freshCategories;
+        homeAllProjects = freshProjects;
+
+        if (renderedCatFp === null || freshCatFp !== renderedCatFp || renderedProjFp === null || freshProjFp !== renderedProjFp) {
+            renderHomeFilters();
+            renderHomeFilteredProjects();
         }
     } catch (error) {
         console.error('Error loading projects:', error);
-        if (renderedFingerprint === null) {
+        if (renderedProjFp === null) {
             portfolioGrid.innerHTML = '<div class="portfolio-error">Unable to load projects from the server. Please try again later.</div>';
         }
     }
@@ -160,6 +341,7 @@ function createPortfolioCard(project) {
 
     const safeName = escapePortfolioHtml(project.name || 'Untitled');
     const safeCategory = escapePortfolioHtml(project.category || 'General');
+    const safeSubCategory = project.subCategory ? escapePortfolioHtml(project.subCategory) : '';
     const safeDesc = escapePortfolioHtml(truncatedDesc);
 
     const techTags = Array.isArray(project.techStack)
@@ -175,7 +357,10 @@ function createPortfolioCard(project) {
         </div>
         <div class="card-content-box">
             <canvas class="portfolio-card-canvas" aria-hidden="true"></canvas>
-            <span class="card-category-tag">${safeCategory}</span>
+            <div class="card-meta-tags">
+                <span class="card-category-tag">${safeCategory}</span>
+                ${safeSubCategory ? `<span class="card-subcategory-tag">${safeSubCategory}</span>` : ''}
+            </div>
             <h3>${safeName}</h3>
             <p>${safeDesc}</p>
             ${techTags ? `<div class="project-tags">${techTags}</div>` : ''}
@@ -243,7 +428,10 @@ function openProjectModal(project) {
     const githubBtn = document.getElementById('modalGithubBtn');
 
     if (modalImg) modalImg.src = resolveProjectImageUrl(project.image);
-    if (modalCategory) modalCategory.innerText = project.category || 'General';
+    if (modalCategory) {
+        const cat = project.category || 'General';
+        modalCategory.innerText = project.subCategory ? `${cat} • ${project.subCategory}` : cat;
+    }
     if (modalTitle) modalTitle.innerText = project.name || 'Untitled';
     if (modalDesc) modalDesc.innerText = project.description || 'No description available.';
 

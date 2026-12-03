@@ -474,3 +474,145 @@ input:focus, textarea:focus, select:focus {
     border-color: rgba(239, 68, 68, 0.65);
 }
 
+/* Inline Quick-Add Controls & Subcategory Chips */
+.label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.6rem;
+}
+
+.label-row label {
+    margin-bottom: 0;
+}
+
+.quick-add-trigger {
+    background: rgba(183, 74, 235, 0.14);
+    border: 1px solid rgba(183, 74, 235, 0.4);
+    color: #d98cff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.2s ease;
+}
+
+.quick-add-trigger:hover {
+    background: var(--primary-color);
+    color: #ffffff;
+}
+
+.quick-add-box {
+    display: none;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+    align-items: center;
+}
+
+.quick-add-box.open {
+    display: flex;
+}
+
+.quick-add-box input {
+    padding: 0.55rem 0.85rem;
+    font-size: 0.85rem;
+}
+
+.quick-add-box .btn {
+    padding: 0.55rem 0.9rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.sub-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    align-items: center;
+}
+
+.sub-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(183, 74, 235, 0.12);
+    border: 1px solid rgba(183, 74, 235, 0.3);
+    color: #f3e8ff;
+    padding: 0.25rem 0.65rem;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+.sub-chip-action {
+    background: none;
+    border: none;
+    color: #a0a0a0;
+    cursor: pointer;
+    padding: 0 2px;
+    font-size: 0.72rem;
+    line-height: 1;
+    transition: color 0.15s ease;
+}
+
+.sub-chip-action:hover {
+    color: #ffffff;
+}
+
+.sub-chip-action.delete:hover {
+    color: var(--danger-color);
+}
+
+.sub-badge-table {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 0.72rem;
+    color: #d98cff;
+    background: rgba(183, 74, 235, 0.14);
+    border: 1px solid rgba(183, 74, 235, 0.28);
+    padding: 2px 8px;
+    border-radius: 50px;
+}
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+    z-index: 10001;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.modal-overlay.open {
+    display: flex;
+}
+
+.modal-card {
+    background: #14141f;
+    border: 1px solid #2b2b3d;
+    border-radius: 16px;
+    padding: 1.75rem;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+
+.modal-card h3 {
+    margin-bottom: 1rem;
+    font-size: 1.15rem;
+}
+
+.modal-card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
