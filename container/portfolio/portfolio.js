@@ -1,6 +1,7 @@
 // Portfolio Data Loading
 var IS_LOCAL_ENV = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
 var BACKEND_BASE_URL = IS_LOCAL_ENV ? "http://localhost:5000" : "https://portfolio-backend-h88g.vercel.app";
+var PROJECTS_CACHE_KEY = "rumon_projects_cache_v1";
 
 function escapePortfolioHtml(str) {
     return String(str ?? '')
@@ -11,7 +12,47 @@ function escapePortfolioHtml(str) {
         .replace(/'/g, '&#39;');
 }
 
+function readCachedProjects() {
+    try {
+        const raw = localStorage.getItem(PROJECTS_CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed?.data) ? parsed.data : null;
+    } catch (e) {
+        return null;
+    }
+}
+
+function writeCachedProjects(projects) {
+    try {
+        localStorage.setItem(PROJECTS_CACHE_KEY, JSON.stringify({
+            ts: Date.now(),
+            data: Array.isArray(projects) ? projects : []
+        }));
+    } catch (e) {
+        try { localStorage.removeItem(PROJECTS_CACHE_KEY); } catch (_) {}
+    }
+}
+
+function getProjectsFingerprint(projects) {
+    if (!Array.isArray(projects)) return '';
+    return projects.slice(0, 8).map(p =>
+        `${p._id}|${p.name}|${p.category}|${p.description}|${p.liveLink}|${p.githubLink}|${(p.techStack || []).join(',')}|${(p.image || '').length}|${p.updatedAt || ''}`
+    ).join('||');
+}
+
 async function fetchProjects() {
+    if (window.__projectsPrefetchPromise) {
+        const prefetched = await window.__projectsPrefetchPromise;
+        window.__projectsPrefetchPromise = null;
+        if (Array.isArray(prefetched)) {
+            return prefetched;
+        }
+        if (prefetched && prefetched.__error) {
+            throw prefetched.__error;
+        }
+    }
+
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 10000);
     try {
@@ -29,39 +70,55 @@ async function fetchProjects() {
     }
 }
 
+function renderProjectsGrid(portfolioGrid, rawProjects) {
+    const projects = rawProjects.slice(0, 8);
+
+    if (projects.length === 0) {
+        portfolioGrid.innerHTML = `
+            <div class="portfolio-empty">
+                <i class="fas fa-folder-open"></i>
+                <h3>No Projects Uploaded Yet</h3>
+                <p>Projects added from the Admin Dashboard will appear here automatically.</p>
+            </div>
+        `;
+        return;
+    }
+
+    const frag = document.createDocumentFragment();
+    projects.forEach(project => {
+        frag.appendChild(createPortfolioCard(project));
+    });
+
+    portfolioGrid.innerHTML = '';
+    portfolioGrid.appendChild(frag);
+
+    initPortfolioCardParticles();
+    initProjectModalListeners();
+}
+
 async function loadProjects() {
     const portfolioGrid = document.getElementById('portfolioGrid');
     if (!portfolioGrid) return;
 
+    let renderedFingerprint = null;
+    const cached = readCachedProjects();
+    if (cached !== null) {
+        renderProjectsGrid(portfolioGrid, cached);
+        renderedFingerprint = getProjectsFingerprint(cached);
+    }
+
     try {
-        const rawProjects = await fetchProjects();
-        const projects = rawProjects.slice(0, 8);
-
-        if (projects.length === 0) {
-            portfolioGrid.innerHTML = `
-                <div class="portfolio-empty">
-                    <i class="fas fa-folder-open"></i>
-                    <h3>No Projects Uploaded Yet</h3>
-                    <p>Projects added from the Admin Dashboard will appear here automatically.</p>
-                </div>
-            `;
-            return;
+        const freshProjects = await fetchProjects();
+        writeCachedProjects(freshProjects);
+        const freshFingerprint = getProjectsFingerprint(freshProjects);
+        if (renderedFingerprint === null || freshFingerprint !== renderedFingerprint) {
+            renderProjectsGrid(portfolioGrid, freshProjects);
         }
-
-        portfolioGrid.innerHTML = '';
-
-        projects.forEach(project => {
-            const card = createPortfolioCard(project);
-            portfolioGrid.appendChild(card);
-        });
-
-        // Initialize particles for new cards
-        initPortfolioCardParticles();
-        initProjectModalListeners();
-
     } catch (error) {
         console.error('Error loading projects:', error);
-        portfolioGrid.innerHTML = '<div class="portfolio-error">Unable to load projects from the server. Please try again later.</div>';
+        if (renderedFingerprint === null) {
+            portfolioGrid.innerHTML = '<div class="portfolio-error">Unable to load projects from the server. Please try again later.</div>';
+        }
     }
 }
 

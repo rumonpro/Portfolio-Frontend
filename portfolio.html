@@ -6,6 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>All Projects | Portfolio | Rumon</title>
     <link rel="icon" type="image/png" href="Assets/fav icon.png">
+    <!-- Eagerly prefetch projects API in parallel with page load for instant rendering -->
+    <script>
+        (function () {
+            var isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+            var api = (isLocal ? "http://localhost:5000" : "https://portfolio-backend-h88g.vercel.app") + "/api/projects";
+            window.__projectsPrefetchPromise = fetch(api, { cache: "no-store" })
+                .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)); })
+                .catch(function (err) { return { __error: err }; });
+        })();
+    </script>
 
     <!-- External Resources -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -369,7 +379,7 @@
             top: 0;
             left: 0;
             border-radius: 50%;
-            z-index: 99999;
+            z-index: 100000;
             pointer-events: none;
             will-change: transform;
             transform: translate3d(-50%, -50%, 0);
@@ -468,6 +478,7 @@
     <script>
         const IS_LOCAL_ENV = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
         const BACKEND_BASE_URL = IS_LOCAL_ENV ? "http://localhost:5000" : "https://portfolio-backend-h88g.vercel.app";
+        const PROJECTS_CACHE_KEY = "rumon_projects_cache_v1";
 
         let allProjects = [];
         let currentCategory = 'all';
@@ -482,7 +493,47 @@
                 .replace(/'/g, '&#39;');
         }
 
+        function readCachedProjects() {
+            try {
+                const raw = localStorage.getItem(PROJECTS_CACHE_KEY);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed?.data) ? parsed.data : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function writeCachedProjects(projects) {
+            try {
+                localStorage.setItem(PROJECTS_CACHE_KEY, JSON.stringify({
+                    ts: Date.now(),
+                    data: Array.isArray(projects) ? projects : []
+                }));
+            } catch (e) {
+                try { localStorage.removeItem(PROJECTS_CACHE_KEY); } catch (_) {}
+            }
+        }
+
+        function getProjectsFingerprint(projects) {
+            if (!Array.isArray(projects)) return '';
+            return projects.map(p =>
+                `${p._id}|${p.name}|${p.category}|${p.description}|${p.liveLink}|${p.githubLink}|${(p.techStack || []).join(',')}|${(p.image || '').length}|${p.updatedAt || ''}`
+            ).join('||');
+        }
+
         async function fetchProjects() {
+            if (window.__projectsPrefetchPromise) {
+                const prefetched = await window.__projectsPrefetchPromise;
+                window.__projectsPrefetchPromise = null;
+                if (Array.isArray(prefetched)) {
+                    return prefetched;
+                }
+                if (prefetched && prefetched.__error) {
+                    throw prefetched.__error;
+                }
+            }
+
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), 10000);
             try {
@@ -517,18 +568,35 @@
 
         async function loadProjects() {
             const portfolioGrid = document.getElementById('portfolioGrid');
-            try {
-                allProjects = await fetchProjects();
+            let renderedFingerprint = null;
+
+            // Instant 0ms render from localStorage cache
+            const cached = readCachedProjects();
+            if (cached !== null) {
+                allProjects = cached;
+                renderedFingerprint = getProjectsFingerprint(cached);
                 renderFilteredProjects();
+            }
+
+            try {
+                const freshProjects = await fetchProjects();
+                writeCachedProjects(freshProjects);
+                const freshFingerprint = getProjectsFingerprint(freshProjects);
+                if (renderedFingerprint === null || freshFingerprint !== renderedFingerprint) {
+                    allProjects = freshProjects;
+                    renderFilteredProjects();
+                }
             } catch (error) {
                 console.error('Error loading projects:', error);
-                portfolioGrid.innerHTML = `
-                    <div class="portfolio-error">
-                        <i class="fas fa-exclamation-triangle" style="font-size: 36px; margin-bottom: 12px; display: block;"></i>
-                        <h3>Unable to Load Projects</h3>
-                        <p style="font-size: 0.95rem; margin-top: 8px;">Could not connect to the backend server. Please try again later.</p>
-                    </div>
-                `;
+                if (renderedFingerprint === null) {
+                    portfolioGrid.innerHTML = `
+                        <div class="portfolio-error">
+                            <i class="fas fa-exclamation-triangle" style="font-size: 36px; margin-bottom: 12px; display: block;"></i>
+                            <h3>Unable to Load Projects</h3>
+                            <p style="font-size: 0.95rem; margin-top: 8px;">Could not connect to the backend server. Please try again later.</p>
+                        </div>
+                    `;
+                }
             }
         }
 

@@ -6,6 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rumon - Portfolio</title>
     <link rel="icon" type="image/png" href="Assets/fav icon.png">
+    <!-- Eagerly prefetch projects API in parallel with page load for instant rendering -->
+    <script>
+        (function () {
+            var isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+            var api = (isLocal ? "http://localhost:5000" : "https://portfolio-backend-h88g.vercel.app") + "/api/projects";
+            window.__projectsPrefetchPromise = fetch(api, { cache: "no-store" })
+                .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)); })
+                .catch(function (err) { return { __error: err }; });
+        })();
+    </script>
     <!-- Modern Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,7 +84,7 @@
             top: 0;
             left: 0;
             border-radius: 50%;
-            z-index: 9999;
+            z-index: 100000;
             pointer-events: none;
             will-change: transform;
             transform: translate3d(-50%, -50%, 0);
@@ -148,7 +158,7 @@
 
                         if (comp.script) {
                             const script = document.createElement('script');
-                            script.src = `${comp.script}?v=5`;
+                            script.src = `${comp.script}?v=6`;
                             script.defer = true;
                             document.body.appendChild(script);
                         }

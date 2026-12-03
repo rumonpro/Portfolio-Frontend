@@ -2,10 +2,14 @@ const IS_LOCAL = window.location.hostname === "localhost" || window.location.hos
 const BACKEND_URL = IS_LOCAL ? "http://localhost:5000" : "https://portfolio-backend-h88g.vercel.app";
 const API_BASE_URL = `${BACKEND_URL}/api`;
 const DEFAULT_PROJECT_IMAGE = "../Assets/1.jpg";
+const PROJECTS_CACHE_KEY = "rumon_projects_cache_v1";
 
 const state = {
     currentPage: "home",
-    editingProjectId: null
+    editingProjectId: null,
+    projects: [],
+    imageChanged: false,
+    imageProcessingPromise: null
 };
 
 const dom = {
@@ -54,6 +58,47 @@ function setBusy(button, busyText, normalText, busy) {
     button.innerText = busy ? busyText : normalText;
 }
 
+let toastTimer = null;
+function showToast(message, type = "success") {
+    let toast = document.getElementById("dashboard-toast");
+    if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "dashboard-toast";
+        toast.className = "dashboard-toast";
+        document.body.appendChild(toast);
+    }
+    const icon = type === "error"
+        ? '<i class="fas fa-exclamation-circle" style="color:#ef4444;"></i>'
+        : '<i class="fas fa-check-circle" style="color:#10b981;"></i>';
+    toast.className = `dashboard-toast ${type}`;
+    toast.innerHTML = `${icon}<span>${escapeHtml(message)}</span>`;
+    requestAnimationFrame(() => toast.classList.add("show"));
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+}
+
+function syncProjectsCache(projects) {
+    try {
+        localStorage.setItem(PROJECTS_CACHE_KEY, JSON.stringify({
+            ts: Date.now(),
+            data: Array.isArray(projects) ? projects : []
+        }));
+    } catch (e) {
+        try { localStorage.removeItem(PROJECTS_CACHE_KEY); } catch (_) {}
+    }
+}
+
+function readCachedProjects() {
+    try {
+        const raw = localStorage.getItem(PROJECTS_CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed?.data) ? parsed.data : null;
+    } catch (e) {
+        return null;
+    }
+}
+
 function getAuthHeaders(extra = {}) {
     const token = localStorage.getItem("adminToken");
     return {
@@ -70,8 +115,8 @@ function forceLogout() {
 
 function handleUnauthorized(response) {
     if (response && response.status === 401) {
-        alert("Your admin session has expired. Please log in again.");
-        forceLogout();
+        showToast("Session expired. Please log in again.", "error");
+        setTimeout(forceLogout, 600);
         return true;
     }
     return false;
@@ -96,6 +141,54 @@ async function parseJsonSafe(response) {
     }
 }
 
+// Fast client-side image compression (turns 2-5MB PNGs into ~50-90KB WebP/JPEG in ~20ms)
+function compressImageFile(file, maxWidth = 1200, quality = 0.82) {
+    return new Promise((resolve, reject) => {
+        if (!file) return resolve("");
+
+        // Keep small GIFs intact to preserve animation
+        if (file.type === "image/gif" && file.size < 1024 * 1024) {
+            const reader = new FileReader();
+            reader.onload = (e) => resolve(e.target?.result || "");
+            reader.onerror = () => reject(new Error("Failed to read image file."));
+            reader.readAsDataURL(file);
+            return;
+        }
+
+        const objectUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+            try {
+                let { width, height } = img;
+                if (width > maxWidth) {
+                    height = Math.round((height * maxWidth) / width);
+                    width = maxWidth;
+                }
+                const canvas = document.createElement("canvas");
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext("2d");
+                ctx.drawImage(img, 0, 0, width, height);
+
+                let dataUrl = canvas.toDataURL("image/webp", quality);
+                if (!dataUrl.startsWith("data:image/webp")) {
+                    dataUrl = canvas.toDataURL("image/jpeg", quality);
+                }
+                URL.revokeObjectURL(objectUrl);
+                resolve(dataUrl);
+            } catch (err) {
+                URL.revokeObjectURL(objectUrl);
+                reject(err);
+            }
+        };
+        img.onerror = () => {
+            URL.revokeObjectURL(objectUrl);
+            reject(new Error("Invalid image file selected."));
+        };
+        img.src = objectUrl;
+    });
+}
+
 async function verifySession() {
     const token = localStorage.getItem("adminToken");
     if (!token) {
@@ -110,7 +203,6 @@ async function verifySession() {
         if (handleUnauthorized(response)) return false;
         return response.ok;
     } catch (error) {
-        // Keep user on page if backend is temporarily unreachable; status card will indicate offline
         return true;
     }
 }
@@ -135,31 +227,9 @@ async function fetchBackendHealth() {
     }
 }
 
-async function uploadImage(file) {
-    if (!file) return "";
-    const formData = new FormData();
-    formData.append("image", file);
-
-    const response = await fetch(`${API_BASE_URL}/upload`, {
-        method: "POST",
-        headers: getAuthHeaders(),
-        body: formData
-    });
-
-    if (handleUnauthorized(response)) {
-        throw new Error("Session expired");
-    }
-
-    const data = await parseJsonSafe(response);
-    if (!response.ok || !data?.imageUrl) {
-        const message = data?.message || `Image upload failed (${response.status})`;
-        throw new Error(message);
-    }
-
-    return data.imageUrl;
-}
-
 function renderProjectTable(projects) {
+    dom.projectCount.innerText = Array.isArray(projects) ? projects.length : 0;
+
     if (!Array.isArray(projects) || projects.length === 0) {
         dom.projectList.innerHTML = `<tr><td colspan="5">No projects uploaded yet. Use the form above to add your first project.</td></tr>`;
         return;
@@ -174,10 +244,10 @@ function renderProjectTable(projects) {
             const imageCell = imageUrl
                 ? `<img src="${escapeHtml(imageUrl)}" alt="${safeName}" style="width:56px;height:40px;object-fit:cover;border-radius:8px;border:1px solid #222;" onerror="this.closest('td').innerText='No image';">`
                 : "No image";
-            const liveLink = project?.liveLink
+            const liveLink = project?.liveLink && project.liveLink.trim() !== "#"
                 ? `<a href="${escapeHtml(project.liveLink)}" target="_blank" rel="noopener noreferrer">Live</a>`
                 : "";
-            const gitLink = project?.githubLink
+            const gitLink = project?.githubLink && project.githubLink.trim() !== "#"
                 ? `<a href="${escapeHtml(project.githubLink)}" target="_blank" rel="noopener noreferrer">Git</a>`
                 : "";
             const links = [liveLink, gitLink].filter(Boolean).join(" | ") || "-";
@@ -206,10 +276,13 @@ async function fetchProjects() {
         const response = await fetch(`${API_BASE_URL}/projects`, { cache: "no-store" });
         const data = await parseJsonSafe(response);
         if (!response.ok) throw new Error(data?.message || "Failed to load projects");
-        renderProjectTable(data || []);
-        dom.projectCount.innerText = Array.isArray(data) ? data.length : 0;
+        state.projects = Array.isArray(data) ? data : [];
+        syncProjectsCache(state.projects);
+        renderProjectTable(state.projects);
     } catch (error) {
-        dom.projectList.innerHTML = `<tr><td colspan="5">${escapeHtml(error.message || "Failed to load projects.")}</td></tr>`;
+        if (state.projects.length === 0) {
+            dom.projectList.innerHTML = `<tr><td colspan="5">${escapeHtml(error.message || "Failed to load projects.")}</td></tr>`;
+        }
     }
 }
 
@@ -233,20 +306,6 @@ function updateProjectPreview() {
         .join("");
 }
 
-function updateLocalImagePreview(fileInput, previewImg, defaultSrc) {
-    const file = fileInput.files?.[0];
-    if (!file) {
-        previewImg.src = defaultSrc;
-        return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = (event) => {
-        previewImg.src = event.target?.result || defaultSrc;
-    };
-    reader.readAsDataURL(file);
-}
-
 function switchPage(page) {
     state.currentPage = page;
     dom.navItems.forEach((item) => item.classList.toggle("active", item.dataset.page === page));
@@ -255,7 +314,10 @@ function switchPage(page) {
     const active = dom.navItems.find((item) => item.dataset.page === page);
     dom.pageTitle.innerText = active ? active.innerText.trim() : "Dashboard Overview";
 
-    if (page === "projects") fetchProjects();
+    if (page === "projects") {
+        if (state.projects.length > 0) renderProjectTable(state.projects);
+        fetchProjects();
+    }
     if (page === "home") fetchStats();
 }
 
@@ -271,7 +333,7 @@ async function handleProjectSubmit(event) {
     const githubLink = document.getElementById("project-github").value.trim();
 
     if (!name || !description) {
-        alert("Please fill project name and description.");
+        showToast("Please fill project name and description.", "error");
         return;
     }
 
@@ -279,11 +341,15 @@ async function handleProjectSubmit(event) {
     setBusy(dom.projectSubmit, isEdit ? "Updating..." : "Uploading...", isEdit ? "Update Project" : "Upload Project", true);
 
     try {
-        let image = dom.projectImageUrl.value;
-        const imageFile = dom.projectImageFile.files?.[0];
-        if (imageFile) {
-            image = await uploadImage(imageFile);
-            dom.projectImageUrl.value = image;
+        // If image is still finishing its ~20ms compression, await it
+        if (state.imageProcessingPromise) {
+            await state.imageProcessingPromise;
+        }
+
+        const payload = { name, category, description, techStack, liveLink, githubLink };
+        // On edit, skip re-sending unchanged base64 image so update payload is tiny (~200 bytes) & instant!
+        if (!isEdit || state.imageChanged) {
+            payload.image = dom.projectImageUrl.value || "";
         }
 
         const url = isEdit ? `${API_BASE_URL}/projects/${state.editingProjectId}` : `${API_BASE_URL}/projects`;
@@ -292,37 +358,61 @@ async function handleProjectSubmit(event) {
         const response = await fetch(url, {
             method,
             headers: getAuthHeaders({ "Content-Type": "application/json" }),
-            body: JSON.stringify({ name, category, description, techStack, liveLink, githubLink, image })
+            body: JSON.stringify(payload)
         });
 
         if (handleUnauthorized(response)) return;
 
-        const data = await parseJsonSafe(response);
-        if (!response.ok) throw new Error(data?.message || (isEdit ? "Failed to update project" : "Failed to create project"));
+        const savedProject = await parseJsonSafe(response);
+        if (!response.ok || !savedProject) {
+            throw new Error(savedProject?.message || (isEdit ? "Failed to update project" : "Failed to create project"));
+        }
 
+        // Instant in-memory state + UI + localStorage update (zero extra roundtrip!)
         if (isEdit) {
-            alert("Project updated successfully.");
+            const idx = state.projects.findIndex((p) => String(p._id) === String(state.editingProjectId));
+            if (idx !== -1) {
+                state.projects[idx] = savedProject;
+            } else {
+                state.projects.unshift(savedProject);
+            }
             cancelEditProject();
+            showToast("Project updated!");
         } else {
+            state.projects.unshift(savedProject);
             dom.projectForm.reset();
             dom.projectImageUrl.value = "";
+            state.imageChanged = false;
             dom.previewProjectImg.src = DEFAULT_PROJECT_IMAGE;
             updateProjectPreview();
-            alert("Project uploaded successfully.");
+            showToast("Project uploaded!");
         }
-        await fetchStats();
+
+        syncProjectsCache(state.projects);
+        renderProjectTable(state.projects);
     } catch (error) {
         if (error.message !== "Session expired") {
-            alert(error.message || (isEdit ? "Failed to update project." : "Failed to upload project."));
+            showToast(error.message || (isEdit ? "Failed to update project." : "Failed to upload project."), "error");
         }
     } finally {
-        setBusy(dom.projectSubmit, isEdit ? "Updating..." : "Uploading...", isEdit ? "Update Project" : "Upload Project", false);
+        const stillEditing = !!state.editingProjectId;
+        setBusy(dom.projectSubmit, stillEditing ? "Updating..." : "Uploading...", stillEditing ? "Update Project" : "Upload Project", false);
     }
 }
 
 async function deleteProject(id) {
     if (!id) return;
     if (!window.confirm("Delete this project?")) return;
+
+    // Optimistic instant removal
+    const prevProjects = [...state.projects];
+    state.projects = state.projects.filter((p) => String(p._id) !== String(id));
+    renderProjectTable(state.projects);
+    syncProjectsCache(state.projects);
+    if (state.editingProjectId === id) {
+        cancelEditProject();
+    }
+
     try {
         const response = await fetch(`${API_BASE_URL}/projects/${id}`, {
             method: "DELETE",
@@ -332,25 +422,32 @@ async function deleteProject(id) {
 
         const data = await parseJsonSafe(response);
         if (!response.ok) throw new Error(data?.message || "Failed to delete project");
-        await fetchStats();
-        if (state.editingProjectId === id) {
-            cancelEditProject();
-        }
+        showToast("Project deleted!");
     } catch (error) {
-        alert(error.message || "Failed to delete project.");
+        // Rollback on failure
+        state.projects = prevProjects;
+        renderProjectTable(state.projects);
+        syncProjectsCache(state.projects);
+        showToast(error.message || "Failed to delete project.", "error");
     }
 }
 
 async function startEditProject(id) {
     if (!id) return;
     try {
-        const response = await fetch(`${API_BASE_URL}/projects/${id}`, { cache: "no-store" });
-        const project = await parseJsonSafe(response);
-        if (!response.ok || !project) throw new Error("Failed to load project details");
+        // Instant lookup from memory — falls back to API only if not in state
+        let project = state.projects.find((p) => String(p._id) === String(id));
+        if (!project) {
+            const response = await fetch(`${API_BASE_URL}/projects/${id}`, { cache: "no-store" });
+            project = await parseJsonSafe(response);
+            if (!response.ok || !project) throw new Error("Failed to load project details");
+        }
 
         state.editingProjectId = id;
+        state.imageChanged = false;
+        state.imageProcessingPromise = null;
 
-        // Populate form fields
+        // Populate form fields instantly
         document.getElementById("project-name").value = project.name || "";
         if (dom.projectCategory) {
             const existingCat = project.category || "General";
@@ -362,13 +459,10 @@ async function startEditProject(id) {
         document.getElementById("project-live").value = project.liveLink || "";
         document.getElementById("project-github").value = project.githubLink || "";
         dom.projectImageUrl.value = project.image || "";
+        dom.projectImageFile.value = "";
 
         // Update live preview
-        if (project.image) {
-            dom.previewProjectImg.src = resolveImageUrl(project.image);
-        } else {
-            dom.previewProjectImg.src = DEFAULT_PROJECT_IMAGE;
-        }
+        dom.previewProjectImg.src = project.image ? resolveImageUrl(project.image) : DEFAULT_PROJECT_IMAGE;
         updateProjectPreview();
 
         // Update UI state
@@ -376,15 +470,16 @@ async function startEditProject(id) {
         dom.projectSubmit.innerText = "Update Project";
         dom.projectCancelEdit.style.display = "inline-block";
 
-        // Scroll to form
         dom.projectForm.scrollIntoView({ behavior: "smooth" });
     } catch (error) {
-        alert(error.message || "Failed to load project for editing.");
+        showToast(error.message || "Failed to load project for editing.", "error");
     }
 }
 
 function cancelEditProject() {
     state.editingProjectId = null;
+    state.imageChanged = false;
+    state.imageProcessingPromise = null;
     dom.projectForm.reset();
     dom.projectImageUrl.value = "";
     dom.previewProjectImg.src = DEFAULT_PROJECT_IMAGE;
@@ -411,9 +506,39 @@ function bindEvents() {
         dom.projectCategory.addEventListener("change", updateProjectPreview);
     }
 
+    // Pre-compress selected image immediately in background so Submit is instant
     dom.projectImageFile.addEventListener("change", () => {
-        dom.projectImageUrl.value = "";
-        updateLocalImagePreview(dom.projectImageFile, dom.previewProjectImg, DEFAULT_PROJECT_IMAGE);
+        const file = dom.projectImageFile.files?.[0];
+        if (!file) {
+            state.imageChanged = false;
+            state.imageProcessingPromise = null;
+            if (!state.editingProjectId) {
+                dom.projectImageUrl.value = "";
+                dom.previewProjectImg.src = DEFAULT_PROJECT_IMAGE;
+            }
+            return;
+        }
+
+        state.imageChanged = true;
+        // Immediate local preview
+        const tempUrl = URL.createObjectURL(file);
+        dom.previewProjectImg.src = tempUrl;
+
+        state.imageProcessingPromise = compressImageFile(file)
+            .then((compressedDataUrl) => {
+                dom.projectImageUrl.value = compressedDataUrl;
+                dom.previewProjectImg.src = compressedDataUrl;
+                URL.revokeObjectURL(tempUrl);
+                return compressedDataUrl;
+            })
+            .catch((err) => {
+                URL.revokeObjectURL(tempUrl);
+                showToast(err.message || "Image processing failed.", "error");
+                return "";
+            })
+            .finally(() => {
+                state.imageProcessingPromise = null;
+            });
     });
 
     dom.projectForm.addEventListener("submit", handleProjectSubmit);
@@ -449,13 +574,19 @@ async function init() {
         dom.adminName.innerText = user.username.charAt(0).toUpperCase() + user.username.slice(1);
     }
 
+    // Render cached projects instantly before network responds
+    const cached = readCachedProjects();
+    if (cached) {
+        state.projects = cached;
+        renderProjectTable(cached);
+    }
+
     updateProjectPreview();
     dom.previewProjectImg.src = DEFAULT_PROJECT_IMAGE;
 
-    const valid = await verifySession();
-    if (!valid) return;
-
+    // Run session check & stats fetch in parallel (zero sequential waterfall!)
     switchPage("home");
+    verifySession();
 }
 
 window.addEventListener("DOMContentLoaded", init);

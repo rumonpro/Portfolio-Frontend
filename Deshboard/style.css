@@ -438,3 +438,39 @@ input:focus, textarea:focus, select:focus {
     }
 }
 
+/* Non-blocking Toast Notifications */
+.dashboard-toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 10000;
+    padding: 0.9rem 1.4rem;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: #181826;
+    border: 1px solid rgba(183, 74, 235, 0.45);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+}
+
+.dashboard-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.dashboard-toast.success {
+    border-color: rgba(16, 185, 129, 0.55);
+}
+
+.dashboard-toast.error {
+    border-color: rgba(239, 68, 68, 0.65);
+}
+
