@@ -431,23 +431,23 @@
 .portfolio-actions {
     display: flex;
     justify-content: center;
-    margin-top: 60px;
+    margin-top: 40px;
 }
 
 .portfolio-btn {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 10px;
     background-color: #b057d5;
     color: #fff;
-    padding: 18px 45px;
+    padding: 11px 26px;
     border-radius: 50px;
     text-decoration: none;
     font-weight: 700;
-    font-size: 16px;
+    font-size: 13px;
     letter-spacing: 0.5px;
     transition: all 0.3s ease;
-    box-shadow: 0 8px 15px rgba(176, 87, 213, 0.2);
+    box-shadow: 0 6px 14px rgba(176, 87, 213, 0.22);
 }
 
 .portfolio-btn:hover {
