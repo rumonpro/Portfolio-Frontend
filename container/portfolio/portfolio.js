@@ -123,37 +123,33 @@ function createPortfolioCard(project) {
             <p>${safeDesc}</p>
             ${techTags ? `<div class="project-tags">${techTags}</div>` : ''}
             <div class="project-links">
-                <a href="${escapePortfolioHtml(liveUrl || '#')}" class="project-link project-link-live" aria-label="Live Preview of ${safeName}">
+                <a href="${liveUrl ? escapePortfolioHtml(liveUrl) : '#'}" ${liveUrl ? 'target="_blank" rel="noopener noreferrer"' : ''} class="project-btn project-btn-live project-link-live ${liveUrl ? '' : 'is-disabled'}" aria-label="Live Preview of ${safeName}" ${liveUrl ? '' : 'title="No live preview link added yet"'}>
                     <i class="fas fa-external-link-alt"></i> Live Preview
                 </a>
-                ${githubUrl ? `<a href="${escapePortfolioHtml(githubUrl)}" class="project-link github-link project-link-github" aria-label="GitHub Repository for ${safeName}"><i class="fab fa-github"></i> GitHub</a>` : ''}
+                <a href="${githubUrl ? escapePortfolioHtml(githubUrl) : '#'}" ${githubUrl ? 'target="_blank" rel="noopener noreferrer"' : ''} class="project-btn project-btn-github project-link-github ${githubUrl ? '' : 'is-disabled'}" aria-label="GitHub Repository for ${safeName}" ${githubUrl ? '' : 'title="No GitHub link added yet"'}>
+                    <i class="fab fa-github"></i> GitHub
+                </a>
             </div>
         </div>
     `;
 
-    // Explicitly handle live preview link click with reliable window.open
+    // Live preview link click (native target="_blank" when valid URL exists)
     const liveBtn = card.querySelector('.project-link-live');
     if (liveBtn) {
         liveBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            if (liveUrl) {
-                window.open(liveUrl, '_blank', 'noopener,noreferrer');
+            if (!liveUrl) {
                 e.preventDefault();
-            } else {
-                // If project does not have an external URL configured, show full details popup
-                e.preventDefault();
-                openProjectModal(project);
             }
         });
     }
 
-    // Explicitly handle github link click with reliable window.open
+    // GitHub link click (native target="_blank" when valid URL exists)
     const githubBtn = card.querySelector('.project-link-github');
     if (githubBtn) {
         githubBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            if (githubUrl) {
-                window.open(githubUrl, '_blank', 'noopener,noreferrer');
+            if (!githubUrl) {
                 e.preventDefault();
             }
         });
@@ -209,11 +205,7 @@ function openProjectModal(project) {
     if (liveBtn) {
         if (liveUrl) {
             liveBtn.href = liveUrl;
-            liveBtn.onclick = (e) => {
-                e.stopPropagation();
-                window.open(liveUrl, '_blank', 'noopener,noreferrer');
-                e.preventDefault();
-            };
+            liveBtn.onclick = (e) => e.stopPropagation();
             liveBtn.style.display = 'inline-flex';
         } else {
             liveBtn.style.display = 'none';
@@ -223,11 +215,7 @@ function openProjectModal(project) {
     if (githubBtn) {
         if (githubUrl) {
             githubBtn.href = githubUrl;
-            githubBtn.onclick = (e) => {
-                e.stopPropagation();
-                window.open(githubUrl, '_blank', 'noopener,noreferrer');
-                e.preventDefault();
-            };
+            githubBtn.onclick = (e) => e.stopPropagation();
             githubBtn.style.display = 'inline-flex';
         } else {
             githubBtn.style.display = 'none';

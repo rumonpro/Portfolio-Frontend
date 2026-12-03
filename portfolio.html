@@ -16,7 +16,7 @@
     <!-- Component CSS -->
     <link rel="stylesheet" href="container/header/header.css">
     <link rel="stylesheet" href="container/footer/footer.css">
-    <link rel="stylesheet" href="container/portfolio/portfolio.css">
+    <link rel="stylesheet" href="container/portfolio/portfolio.css?v=5">
 
     <style>
         :root {
@@ -184,29 +184,9 @@
             }
         }
 
-        /* Card details clickable enhancement */
+        /* Card clickable enhancement */
         .portfolio-card {
             cursor: pointer;
-        }
-
-        .card-view-btn {
-            background: rgba(176, 87, 213, 0.15);
-            border: 1px solid rgba(176, 87, 213, 0.4);
-            color: #fff;
-            padding: 6px 14px;
-            border-radius: 6px;
-            font-size: 0.85rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            text-decoration: none;
-        }
-
-        .card-view-btn:hover {
-            background: var(--primary);
-            box-shadow: 0 0 12px var(--primary-glow);
         }
 
         /* Modal Styles */
@@ -637,49 +617,34 @@
                     <h3>${safeName}</h3>
                     <p>${safeDesc}</p>
                     ${techTags ? `<div class="project-tags">${techTags}</div>` : ''}
-                    <div class="project-links" style="display: flex; gap: 10px; align-items: center; margin-top: auto;">
-                        <button type="button" class="card-view-btn" data-project-id="${escapeHtml(project._id)}">
-                            <i class="fas fa-eye"></i> Details
-                        </button>
-                        <a href="${escapeHtml(liveUrl || '#')}" class="project-link project-link-live" aria-label="Live Preview of ${safeName}">
+                    <div class="project-links">
+                        <a href="${liveUrl ? escapeHtml(liveUrl) : '#'}" ${liveUrl ? 'target="_blank" rel="noopener noreferrer"' : ''} class="project-btn project-btn-live project-link-live ${liveUrl ? '' : 'is-disabled'}" aria-label="Live Preview of ${safeName}" ${liveUrl ? '' : 'title="No live preview link added yet"'}>
                             <i class="fas fa-external-link-alt"></i> Live Preview
                         </a>
-                        ${githubUrl ? `<a href="${escapeHtml(githubUrl)}" class="project-link github-link project-link-github" aria-label="GitHub Repository of ${safeName}"><i class="fab fa-github"></i> GitHub</a>` : ''}
+                        <a href="${githubUrl ? escapeHtml(githubUrl) : '#'}" ${githubUrl ? 'target="_blank" rel="noopener noreferrer"' : ''} class="project-btn project-btn-github project-link-github ${githubUrl ? '' : 'is-disabled'}" aria-label="GitHub Repository of ${safeName}" ${githubUrl ? '' : 'title="No GitHub link added yet"'}>
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
                     </div>
                 </div>
             `;
 
-            // Details button click
-            const detailsBtn = card.querySelector('.card-view-btn');
-            if (detailsBtn) {
-                detailsBtn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    openProjectModal(project);
-                });
-            }
-
-            // Live preview click
+            // Live preview click (native target="_blank" when valid URL exists)
             const liveBtn = card.querySelector('.project-link-live');
             if (liveBtn) {
                 liveBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    if (liveUrl) {
-                        window.open(liveUrl, '_blank', 'noopener,noreferrer');
+                    if (!liveUrl) {
                         e.preventDefault();
-                    } else {
-                        e.preventDefault();
-                        openProjectModal(project);
                     }
                 });
             }
 
-            // GitHub code click
+            // GitHub link click (native target="_blank" when valid URL exists)
             const githubBtn = card.querySelector('.project-link-github');
             if (githubBtn) {
                 githubBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    if (githubUrl) {
-                        window.open(githubUrl, '_blank', 'noopener,noreferrer');
+                    if (!githubUrl) {
                         e.preventDefault();
                     }
                 });
@@ -716,11 +681,7 @@
             if (liveBtn) {
                 if (liveUrl) {
                     liveBtn.href = liveUrl;
-                    liveBtn.onclick = (e) => {
-                        e.stopPropagation();
-                        window.open(liveUrl, '_blank', 'noopener,noreferrer');
-                        e.preventDefault();
-                    };
+                    liveBtn.onclick = (e) => e.stopPropagation();
                     liveBtn.style.display = 'inline-flex';
                 } else {
                     liveBtn.style.display = 'none';
@@ -731,11 +692,7 @@
             if (githubBtn) {
                 if (githubUrl) {
                     githubBtn.href = githubUrl;
-                    githubBtn.onclick = (e) => {
-                        e.stopPropagation();
-                        window.open(githubUrl, '_blank', 'noopener,noreferrer');
-                        e.preventDefault();
-                    };
+                    githubBtn.onclick = (e) => e.stopPropagation();
                     githubBtn.style.display = 'inline-flex';
                 } else {
                     githubBtn.style.display = 'none';

@@ -172,11 +172,62 @@
 .project-links {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 12px;
-    margin-top: 2px;
+    margin-top: auto;
     position: relative;
     z-index: 5;
-    padding-top: 2px;
+    padding-top: 12px;
+}
+
+.project-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    cursor: pointer;
+    line-height: 1.2;
+}
+
+.project-btn-live {
+    background: rgba(176, 87, 213, 0.16);
+    border: 1px solid rgba(176, 87, 213, 0.45);
+    color: #ffffff;
+}
+
+.project-btn-live:hover {
+    background: linear-gradient(135deg, #b057d5, #ff8453);
+    border-color: transparent;
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(176, 87, 213, 0.4);
+    transform: translateY(-2px);
+}
+
+.project-btn-github {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+}
+
+.project-btn-github:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(176, 87, 213, 0.55);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.project-btn.is-disabled {
+    opacity: 0.5;
+}
+
+.project-btn.is-disabled:hover {
+    transform: none;
+    box-shadow: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
