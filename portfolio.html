@@ -27,9 +27,9 @@
         rel="stylesheet">
 
     <!-- Component CSS -->
-    <link rel="stylesheet" href="container/header/header.css">
-    <link rel="stylesheet" href="container/footer/footer.css?v=2">
-    <link rel="stylesheet" href="container/portfolio/portfolio.css?v=7">
+    <link rel="stylesheet" href="container/header/header.css?v=2">
+    <link rel="stylesheet" href="container/footer/footer.css?v=3">
+    <link rel="stylesheet" href="container/portfolio/portfolio.css?v=9">
 
     <style>
         :root {
@@ -194,6 +194,28 @@
             }
             .search-box {
                 width: 100%;
+                min-width: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .page-header {
+                padding: 105px 16px 45px;
+            }
+            .portfolio-controls {
+                margin-top: 26px;
+                padding: 0 16px;
+            }
+            .portfolio-grid {
+                padding: 0 16px;
+                gap: 20px;
+            }
+            .portfolio-main {
+                padding: 26px 0 65px;
+            }
+            .filter-btn {
+                padding: 7px 14px;
+                font-size: 0.82rem;
             }
         }
 
@@ -1056,25 +1078,27 @@
             });
         });
 
-        // High-performance GPU cursor
+        // High-performance GPU cursor (fine pointer devices only)
         const cursorDot = document.querySelector('.cursor-dot');
         const cursorOutline = document.querySelector('.cursor-outline');
-        let mouseX = -100, mouseY = -100;
-        let outlineX = -100, outlineY = -100;
+        if (cursorDot && cursorOutline && window.matchMedia('(pointer: fine)').matches) {
+            let mouseX = -100, mouseY = -100;
+            let outlineX = -100, outlineY = -100;
 
-        window.addEventListener('mousemove', e => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-            cursorDot.style.transform = `translate3d(${mouseX - 4}px, ${mouseY - 4}px, 0)`;
-        }, { passive: true });
+            window.addEventListener('mousemove', e => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                cursorDot.style.transform = `translate3d(${mouseX - 4}px, ${mouseY - 4}px, 0)`;
+            }, { passive: true });
 
-        function animateCursor() {
-            outlineX += (mouseX - outlineX) * 0.2;
-            outlineY += (mouseY - outlineY) * 0.2;
-            cursorOutline.style.transform = `translate3d(${outlineX - 19}px, ${outlineY - 19}px, 0)`;
+            function animateCursor() {
+                outlineX += (mouseX - outlineX) * 0.2;
+                outlineY += (mouseY - outlineY) * 0.2;
+                cursorOutline.style.transform = `translate3d(${outlineX - 19}px, ${outlineY - 19}px, 0)`;
+                requestAnimationFrame(animateCursor);
+            }
             requestAnimationFrame(animateCursor);
         }
-        requestAnimationFrame(animateCursor);
     </script>
 </body>
 

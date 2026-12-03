@@ -13,6 +13,12 @@
     padding: 0;
 }
 
+@media (max-width: 1440px) {
+    .skills-container {
+        padding: 0 32px;
+    }
+}
+
 @media (max-width: 1100px) {
     .skills-container {
         padding: 0 5%;
@@ -261,17 +267,74 @@
     color: #ffffff;
 }
 
+/* Prevent tooltip clipping on rightmost column cards */
+.skill-category-card:nth-child(4n) .skill-item::before {
+    left: auto;
+    right: 18px;
+}
+
+.skill-category-card:nth-child(4n) .skill-item::after {
+    left: auto;
+    right: 34px;
+}
+
 /* Responsive */
 @media (max-width: 1200px) {
     .skills-grid {
         grid-template-columns: repeat(2, 1fr);
     }
+
+    .skill-category-card:nth-child(2n) .skill-item::before {
+        left: auto;
+        right: 18px;
+    }
+
+    .skill-category-card:nth-child(2n) .skill-item::after {
+        left: auto;
+        right: 34px;
+    }
 }
 
 @media (max-width: 768px) {
+    .skills-module {
+        padding: 0 0 65px 0;
+    }
+
+    .skills-header {
+        margin-bottom: 42px;
+    }
+
     .skills-grid {
         grid-template-columns: 1fr;
     }
+
+    .skill-category-card .skill-item::before,
+    .skill-category-card:nth-child(2n) .skill-item::before,
+    .skill-category-card:nth-child(4n) .skill-item::before {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%) translateY(6px);
+        width: max-content;
+        max-width: min(300px, calc(100vw - 48px));
+    }
+
+    .skill-category-card .skill-item:hover::before,
+    .skill-category-card .skill-item:focus-visible::before,
+    .skill-category-card:nth-child(2n) .skill-item:hover::before,
+    .skill-category-card:nth-child(2n) .skill-item:focus-visible::before,
+    .skill-category-card:nth-child(4n) .skill-item:hover::before,
+    .skill-category-card:nth-child(4n) .skill-item:focus-visible::before {
+        transform: translateX(-50%) translateY(0);
+    }
+
+    .skill-category-card .skill-item::after,
+    .skill-category-card:nth-child(2n) .skill-item::after,
+    .skill-category-card:nth-child(4n) .skill-item::after {
+        left: 50%;
+        right: auto;
+        margin-left: -5px;
+    }
+
     /* Typography uses global clamp() tokens */
     .skills-subtitle br {
         display: none;
