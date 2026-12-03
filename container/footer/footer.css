@@ -1,6 +1,6 @@
 .footer-module {
     width: 100%;
-    padding: 60px 0;
+    padding: 20px 0;
     background: radial-gradient(circle at -10% 50%, rgba(167, 57, 255, 0.15) 0%, transparent 40%), #0d0b12;
     color: #ffffff;
     font-family: 'Inter', sans-serif;
@@ -14,7 +14,7 @@
 .footer-panel {
     width: 100%;
     background: transparent;
-    padding: 50px 20px;
+    padding: 14px 20px;
     border-radius: 0;
     position: relative;
 }
@@ -86,13 +86,13 @@
     font-size: var(--fs-body-sm);
     color: rgba(255, 255, 255, 0.7);
     line-height: 1.6;
-    margin-bottom: 30px;
+    margin-bottom: 16px;
 }
 
 .loc-title {
     color: #c44dff;
     font-size: var(--fs-body-sm);
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 }
 
 /* Newsletter Section */
@@ -100,7 +100,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-bottom: 30px;
+    padding-bottom: 18px;
 }
 
 .footer-news-header {
@@ -155,7 +155,7 @@
 .h-divider {
     height: 1px;
     background: rgba(255, 255, 255, 0.1);
-    margin-bottom: 30px;
+    margin-bottom: 18px;
 }
 
 .footer-info-row {
@@ -169,7 +169,7 @@
     gap: 10px;
     font-size: var(--fs-section-subtitle);
     font-weight: 600;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
 }
 
 .footer-label i { font-size: 14px; }
@@ -212,8 +212,8 @@
 }
 
 @media (max-width: 992px) {
-    .footer-module { padding: 40px 0; }
-    .footer-panel { padding: 30px 20px; }
+    .footer-module { padding: 18px 0; }
+    .footer-panel { padding: 12px 16px; }
     .footer-panel-inner { flex-direction: column; }
     .v-divider, .v-divider-small { display: none; }
     .footer-newsletter { flex-direction: column; align-items: flex-start; gap: 20px; }
