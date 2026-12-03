@@ -60,22 +60,32 @@ async function fetchProjects() {
         const prefetched = await window.__projectsPrefetchPromise;
         window.__projectsPrefetchPromise = null;
         if (Array.isArray(prefetched)) return prefetched;
-        if (prefetched && prefetched.__error) throw prefetched.__error;
+        // Fall through to one clean retry if initial cold-start prefetch failed
     }
 
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 10000);
-    try {
-        const res = await fetch(`${BACKEND_BASE_URL}/api/projects`, {
-            cache: 'no-store',
-            signal: controller.signal
-        });
-        if (!res.ok) throw new Error(`Failed to fetch projects (${res.status})`);
-        const data = await res.json();
-        return Array.isArray(data) ? data : [];
-    } finally {
-        clearTimeout(timeoutId);
+    let lastErr = null;
+    for (let attempt = 0; attempt < 2; attempt++) {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 10000);
+        try {
+            const res = await fetch(`${BACKEND_BASE_URL}/api/projects`, {
+                cache: 'no-store',
+                signal: controller.signal
+            });
+            clearTimeout(timeoutId);
+            if (!res.ok) {
+                const body = await res.json().catch(() => null);
+                throw new Error(body?.message || `Failed to fetch projects (${res.status})`);
+            }
+            const data = await res.json();
+            return Array.isArray(data) ? data : [];
+        } catch (err) {
+            clearTimeout(timeoutId);
+            lastErr = err;
+            if (attempt === 0) await new Promise(r => setTimeout(r, 600));
+        }
     }
+    throw lastErr || new Error('Unable to load projects from the server.');
 }
 
 async function fetchCategories() {
