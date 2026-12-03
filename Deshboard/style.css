@@ -2,14 +2,18 @@
     --primary-color: #B74AEB;
     --primary-hover: #9c2bc9;
     --bg-dark: #000000;
+    --bg-darker: #05050a;
     --sidebar-bg: #0a0a0a;
     --card-bg: #111111;
     --text-white: #ffffff;
     --text-muted: #a0a0a0;
+    --text-dim: #a0a0a0;
     --border-color: #222222;
+    --glass-border: #222222;
     --glass-bg: rgba(183, 74, 235, 0.05);
     --success-color: #10b981;
     --danger-color: #ef4444;
+    --danger: #ef4444;
 }
 
 * {
@@ -229,7 +233,7 @@ label {
     font-weight: 500;
 }
 
-input, textarea {
+input, textarea, select {
     width: 100%;
     padding: 0.875rem 1.25rem;
     background: rgba(15, 23, 42, 0.5);
@@ -240,7 +244,12 @@ input, textarea {
     transition: all 0.3s;
 }
 
-input:focus, textarea:focus {
+select option {
+    background-color: #111111;
+    color: #ffffff;
+}
+
+input:focus, textarea:focus, select:focus {
     border-color: var(--primary-color);
     background: rgba(15, 23, 42, 0.8);
     box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);

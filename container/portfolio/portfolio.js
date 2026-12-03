@@ -2,113 +2,31 @@
 var IS_LOCAL_ENV = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
 var BACKEND_BASE_URL = IS_LOCAL_ENV ? "http://localhost:5000" : "https://portfolio-backend-h88g.vercel.app";
 
-const DEFAULT_PROJECTS = [
-    {
-        _id: "proj_101",
-        name: "CyberGuard - Enterprise Vulnerability Scanner",
-        description: "An automated web security auditing and penetration testing platform designed to scan web applications for OWASP Top 10 vulnerabilities, SSL misconfigurations, header leaks, and open ports.",
-        techStack: ["Python", "OWASP ZAP", "Bash", "Docker", "Security"],
-        liveLink: "https://cyber-backend-nine.vercel.app",
-        githubLink: "https://github.com/rumonpro/Cyber-Backend",
-        image: "Assets/1.jpg",
-        category: "Cyber Security"
-    },
-    {
-        _id: "proj_102",
-        name: "Qnifly Digital - Corporate Agency Platform",
-        description: "Full-scale modern corporate website for a high-impact digital solutions agency, featuring custom dynamic service modules, responsive interactive UI, and 98+ PageSpeed optimization.",
-        techStack: ["WordPress", "Elementor Pro", "PHP", "JavaScript", "CSS3"],
-        liveLink: "https://qnifly-digital.vercel.app",
-        githubLink: "https://github.com/rumonpro/xzdrone-sitemap",
-        image: "Assets/2.jpg",
-        category: "Web Development"
-    },
-    {
-        _id: "proj_103",
-        name: "SecureVault - Zero-Knowledge Cloud Storage",
-        description: "End-to-end encrypted personal cloud storage application featuring client-side AES-256-GCM encryption, granular file sharing permissions, and cryptographic integrity verification.",
-        techStack: ["React", "Node.js", "Express", "MongoDB", "AES-256"],
-        liveLink: "https://securevault-cloud.vercel.app",
-        githubLink: "https://github.com/rumonpro/silver-funicular",
-        image: "Assets/3.jpg",
-        category: "Full Stack"
-    },
-    {
-        _id: "proj_104",
-        name: "Luxora Store - High-Performance eCommerce",
-        description: "Ultra-fast online shopping experience featuring custom product customizers, Stripe multi-currency checkout, automated cart recovery, and lightning 1.1s load time.",
-        techStack: ["WooCommerce", "WordPress", "Stripe API", "Tailwind CSS"],
-        liveLink: "https://luxora-ecommerce.vercel.app",
-        githubLink: "https://github.com/rumonpro/Custom-Checkout-Plugin",
-        image: "Assets/4.jpg",
-        category: "CMS & E-Commerce"
-    },
-    {
-        _id: "proj_105",
-        name: "Sentinel Shield - Real-Time Web Application Firewall",
-        description: "High-throughput reverse proxy inspection engine that detects SQL Injection, Cross-Site Scripting (XSS), and Layer 7 DDoS threats with sub-millisecond overhead and real-time blocking.",
-        techStack: ["Node.js", "Express", "Redis", "Cloudflare API", "Security"],
-        liveLink: "https://from-backend-one.vercel.app",
-        githubLink: "https://github.com/rumonpro/From-backend",
-        image: "Assets/5.jpg",
-        category: "Cyber Security"
-    },
-    {
-        _id: "proj_106",
-        name: "DevFolio Pro - Interactive Portfolio & CMS",
-        description: "State-of-the-art dark theme developer portfolio powered by GPU-accelerated canvas particles, dynamic REST API CMS, JWT authentication, and interactive visitor analytics.",
-        techStack: ["HTML5", "CSS3", "JavaScript", "Node.js", "Express"],
-        liveLink: "https://portfolio-frontend-one-theta-46.vercel.app/Index.html",
-        githubLink: "https://github.com/rumonpro/Portfolio-Frontend",
-        image: "Assets/6.jpg",
-        category: "Full Stack"
-    },
-    {
-        _id: "proj_107",
-        name: "Apex Fitness - Subscription & Booking Portal",
-        description: "Modern fitness club management web app featuring automated class scheduling, membership recurring billing via Stripe, SMS alerts, and personalized trainer dashboard.",
-        techStack: ["React", "Node.js", "MongoDB", "Stripe", "Tailwind"],
-        liveLink: "https://form-frontend2.vercel.app",
-        githubLink: "https://github.com/rumonpro/form-Frontend",
-        image: "Assets/7.jpg",
-        category: "Web Development"
-    },
-    {
-        _id: "proj_108",
-        name: "PassKey Auth - Biometric & FIDO2 Identity Provider",
-        description: "Passwordless authentication service implementing WebAuthn Passkeys, TOTP two-factor authentication, device fingerprinting, and automatic brute-force IP rate limiting.",
-        techStack: ["TypeScript", "Express", "WebAuthn", "JWT", "MongoDB"],
-        liveLink: "https://passkey-auth.vercel.app",
-        githubLink: "https://github.com/rumonpro/2D-Game-Bar",
-        image: "Assets/8.jpg",
-        category: "Cyber Security"
-    }
-];
+function escapePortfolioHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
 
-async function fetchProjectsWithFallback() {
-    const urls = [];
-    if (IS_LOCAL_ENV) {
-        urls.push('http://localhost:5000/api/projects');
-    }
-    urls.push('https://portfolio-backend-h88g.vercel.app/api/projects');
-
-    for (const url of urls) {
-        try {
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 3500);
-            const res = await fetch(url, { signal: controller.signal });
-            clearTimeout(timeoutId);
-            if (res.ok) {
-                const data = await res.json();
-                if (Array.isArray(data) && data.length > 0) {
-                    return data;
-                }
-            }
-        } catch (e) {
-            console.warn(`Failed fetching projects from ${url}:`, e.message);
+async function fetchProjects() {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+    try {
+        const res = await fetch(`${BACKEND_BASE_URL}/api/projects`, {
+            cache: 'no-store',
+            signal: controller.signal
+        });
+        if (!res.ok) {
+            throw new Error(`Failed to fetch projects (${res.status})`);
         }
+        const data = await res.json();
+        return Array.isArray(data) ? data : [];
+    } finally {
+        clearTimeout(timeoutId);
     }
-    return DEFAULT_PROJECTS;
 }
 
 async function loadProjects() {
@@ -116,11 +34,17 @@ async function loadProjects() {
     if (!portfolioGrid) return;
 
     try {
-        const rawProjects = await fetchProjectsWithFallback();
+        const rawProjects = await fetchProjects();
         const projects = rawProjects.slice(0, 8);
 
         if (projects.length === 0) {
-            portfolioGrid.innerHTML = '<div class="portfolio-error">No projects uploaded yet</div>';
+            portfolioGrid.innerHTML = `
+                <div class="portfolio-empty">
+                    <i class="fas fa-folder-open"></i>
+                    <h3>No Projects Uploaded Yet</h3>
+                    <p>Projects added from the Admin Dashboard will appear here automatically.</p>
+                </div>
+            `;
             return;
         }
 
@@ -137,7 +61,7 @@ async function loadProjects() {
 
     } catch (error) {
         console.error('Error loading projects:', error);
-        portfolioGrid.innerHTML = '<div class="portfolio-error">Error loading projects. Please try again later.</div>';
+        portfolioGrid.innerHTML = '<div class="portfolio-error">Unable to load projects from the server. Please try again later.</div>';
     }
 }
 
@@ -177,8 +101,12 @@ function createPortfolioCard(project) {
         ? project.description.substring(0, maxChars) + '...'
         : (project.description || '');
 
+    const safeName = escapePortfolioHtml(project.name || 'Untitled');
+    const safeCategory = escapePortfolioHtml(project.category || 'General');
+    const safeDesc = escapePortfolioHtml(truncatedDesc);
+
     const techTags = Array.isArray(project.techStack)
-        ? project.techStack.slice(0, 4).map(tag => `<span>${tag}</span>`).join('')
+        ? project.techStack.slice(0, 4).map(tag => `<span>${escapePortfolioHtml(tag)}</span>`).join('')
         : '';
 
     const liveUrl = formatExternalUrl(project.liveLink);
@@ -186,19 +114,19 @@ function createPortfolioCard(project) {
 
     card.innerHTML = `
         <div class="card-image-box">
-            <img src="${imageUrl}" alt="${project.name}" onerror="this.src='./Assets/1.jpg'">
+            <img src="${escapePortfolioHtml(imageUrl)}" alt="${safeName}" onerror="this.src='./Assets/1.jpg'">
         </div>
         <div class="card-content-box">
             <canvas class="portfolio-card-canvas" aria-hidden="true"></canvas>
-            <span class="card-category-tag">${project.category || 'General'}</span>
-            <h3>${project.name}</h3>
-            <p>${truncatedDesc}</p>
+            <span class="card-category-tag">${safeCategory}</span>
+            <h3>${safeName}</h3>
+            <p>${safeDesc}</p>
             ${techTags ? `<div class="project-tags">${techTags}</div>` : ''}
             <div class="project-links">
-                <a href="${liveUrl || '#'}" class="project-link project-link-live" aria-label="Live Preview of ${project.name}">
+                <a href="${escapePortfolioHtml(liveUrl || '#')}" class="project-link project-link-live" aria-label="Live Preview of ${safeName}">
                     <i class="fas fa-external-link-alt"></i> Live Preview
                 </a>
-                ${githubUrl ? `<a href="${githubUrl}" class="project-link github-link project-link-github" aria-label="GitHub Repository for ${project.name}"><i class="fab fa-github"></i> GitHub</a>` : ''}
+                ${githubUrl ? `<a href="${escapePortfolioHtml(githubUrl)}" class="project-link github-link project-link-github" aria-label="GitHub Repository for ${safeName}"><i class="fab fa-github"></i> GitHub</a>` : ''}
             </div>
         </div>
     `;
@@ -268,7 +196,7 @@ function openProjectModal(project) {
 
     if (techContainer) {
         if (Array.isArray(project.techStack) && project.techStack.length > 0) {
-            techContainer.innerHTML = project.techStack.map(t => `<span>${t}</span>`).join('');
+            techContainer.innerHTML = project.techStack.map(t => `<span>${escapePortfolioHtml(t)}</span>`).join('');
             techContainer.style.display = 'flex';
         } else {
             techContainer.style.display = 'none';

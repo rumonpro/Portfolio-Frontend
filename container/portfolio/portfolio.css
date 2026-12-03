@@ -209,12 +209,37 @@
 
 /* Dynamic Loading States */
 .portfolio-loading,
+.portfolio-empty,
 .portfolio-error {
     grid-column: 1 / -1;
     text-align: center;
-    padding: 60px 20px;
+    padding: 60px 24px;
     color: #a4a5b6;
     font-size: var(--fs-section-subtitle);
+}
+
+.portfolio-empty {
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px dashed rgba(176, 87, 213, 0.3);
+    border-radius: 20px;
+}
+
+.portfolio-empty i {
+    font-size: 42px;
+    color: #b057d5;
+    margin-bottom: 14px;
+    display: block;
+}
+
+.portfolio-empty h3 {
+    color: #ffffff;
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+}
+
+.portfolio-empty p {
+    color: #a4a5b6;
+    font-size: 0.95rem;
 }
 
 .portfolio-error {
