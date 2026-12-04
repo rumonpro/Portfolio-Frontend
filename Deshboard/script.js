@@ -1,5 +1,5 @@
-const IS_LOCAL = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
-const BACKEND_URL = IS_LOCAL ? "http://localhost:5000" : "https://portfolio-backend-h88g.vercel.app";
+const BACKEND_URL = (window.PORTFOLIO_CONFIG && window.PORTFOLIO_CONFIG.BACKEND_BASE_URL)
+    || "https://bortfolio-backend.vercel.app";
 const API_BASE_URL = `${BACKEND_URL}/api`;
 const DEFAULT_PROJECT_IMAGE = "../Assets/1.jpg";
 const PROJECTS_CACHE_KEY = "rumon_projects_cache_v1";
@@ -660,6 +660,14 @@ async function handleQuickAddSubCategory() {
 // =========================================================
 // Projects Management
 // =========================================================
+function formatExternalUrl(rawUrl) {
+    if (!rawUrl || typeof rawUrl !== "string") return "";
+    const trimmed = rawUrl.trim();
+    if (!trimmed || trimmed === "#" || /^javascript:/i.test(trimmed)) return "";
+    if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) return trimmed;
+    return `https://${trimmed}`;
+}
+
 function renderProjectTable(projects) {
     dom.projectCount.innerText = Array.isArray(projects) ? projects.length : 0;
 
@@ -678,11 +686,13 @@ function renderProjectTable(projects) {
             const imageCell = imageUrl
                 ? `<img src="${escapeHtml(imageUrl)}" alt="${safeName}" style="width:56px;height:40px;object-fit:cover;border-radius:8px;border:1px solid #222;" onerror="this.closest('td').innerText='No image';">`
                 : "No image";
-            const liveLink = project?.liveLink && project.liveLink.trim() !== "#"
-                ? `<a href="${escapeHtml(project.liveLink)}" target="_blank" rel="noopener noreferrer">Live</a>`
+            const formattedLive = formatExternalUrl(project?.liveLink);
+            const formattedGit = formatExternalUrl(project?.githubLink);
+            const liveLink = formattedLive
+                ? `<a href="${escapeHtml(formattedLive)}" target="_blank" rel="noopener noreferrer">Live</a>`
                 : "";
-            const gitLink = project?.githubLink && project.githubLink.trim() !== "#"
-                ? `<a href="${escapeHtml(project.githubLink)}" target="_blank" rel="noopener noreferrer">Git</a>`
+            const gitLink = formattedGit
+                ? `<a href="${escapeHtml(formattedGit)}" target="_blank" rel="noopener noreferrer">Git</a>`
                 : "";
             const links = [liveLink, gitLink].filter(Boolean).join(" | ") || "-";
             return `
@@ -1118,7 +1128,12 @@ function bindEvents() {
 async function init() {
     bindEvents();
 
-    const user = JSON.parse(localStorage.getItem("adminUser") || "{}");
+    let user = {};
+    try {
+        user = JSON.parse(localStorage.getItem("adminUser") || "{}") || {};
+    } catch (_) {
+        user = {};
+    }
     if (user.username && dom.adminName) {
         dom.adminName.innerText = user.username.charAt(0).toUpperCase() + user.username.slice(1);
     }

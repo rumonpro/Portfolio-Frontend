@@ -6,11 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rumon - Portfolio</title>
     <link rel="icon" type="image/png" href="Assets/fav icon.png">
-    <!-- Eagerly prefetch projects & categories API in parallel with page load for instant rendering -->
+    <!-- Central Backend Config & Eager API Prefetch -->
+    <script src="config.js?v=2"></script>
     <script>
         (function () {
-            var isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
-            var base = isLocal ? "http://localhost:5000" : "https://portfolio-backend-h88g.vercel.app";
+            var base = (window.PORTFOLIO_CONFIG && window.PORTFOLIO_CONFIG.BACKEND_BASE_URL)
+                || "https://bortfolio-backend.vercel.app";
             window.__projectsPrefetchPromise = fetch(base + "/api/projects", { cache: "no-store" })
                 .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)); })
                 .catch(function (err) { return { __error: err }; });
@@ -159,7 +160,7 @@
 
                         if (comp.script) {
                             const script = document.createElement('script');
-                            script.src = `${comp.script}?v=7`;
+                            script.src = `${comp.script}?v=9`;
                             script.defer = true;
                             document.body.appendChild(script);
                         }

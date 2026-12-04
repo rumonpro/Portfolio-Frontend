@@ -53,9 +53,10 @@
         </div>
     </div>
 
+    <script src="../config.js?v=2"></script>
     <script>
-        const IS_LOCAL = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
-        const BACKEND_URL = IS_LOCAL ? "http://localhost:5000" : "https://portfolio-backend-h88g.vercel.app";
+        const BACKEND_URL = (window.PORTFOLIO_CONFIG && window.PORTFOLIO_CONFIG.BACKEND_BASE_URL)
+            || "https://bortfolio-backend.vercel.app";
         const API_BASE_URL = `${BACKEND_URL}/api`;
         const setupForm = document.getElementById('setup-form');
         const msgDiv = document.getElementById('msg');

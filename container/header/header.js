@@ -59,15 +59,17 @@ function initHeader() {
     const mobileItems = document.querySelectorAll('.mobile-nav-item');
 
     function setActiveLink(items) {
+        const lowerPath = currentPath.toLowerCase();
         items.forEach(item => {
-            const href = item.getAttribute('href');
+            const href = item.getAttribute('href') || '';
+            const lowerHref = href.toLowerCase();
             // Remove active class first
             item.classList.remove('active');
             
             // Check if href matches current path
-            if (currentPath.includes(href) && href !== 'Index.html' && href !== '/') {
+            if (lowerPath.includes(lowerHref) && lowerHref !== 'index.html' && href !== '/') {
                 item.classList.add('active');
-            } else if ((currentPath === '/' || currentPath.includes('Index.html')) && (href === 'Index.html#home' || href === '#home')) {
+            } else if ((currentPath === '/' || lowerPath.includes('index.html')) && (lowerHref === 'index.html#home' || href === '#home')) {
                 item.classList.add('active');
             }
         });
@@ -79,8 +81,9 @@ function initHeader() {
     // --- Smooth Scrolling for internal hash links ---
     document.querySelectorAll('a[href^="#"], a[href^="Index.html#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
-            const href = this.getAttribute('href');
-            const isHomePath = window.location.pathname.endsWith('Index.html') || window.location.pathname.endsWith('/');
+            const href = this.getAttribute('href') || '';
+            const lowerPath = window.location.pathname.toLowerCase();
+            const isHomePath = lowerPath.endsWith('index.html') || lowerPath.endsWith('/');
             
             if (isHomePath) {
                 const targetId = href.split('#')[1];

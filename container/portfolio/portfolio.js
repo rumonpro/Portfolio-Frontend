@@ -1,6 +1,6 @@
 // Portfolio Data Loading
-var IS_LOCAL_ENV = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
-var BACKEND_BASE_URL = IS_LOCAL_ENV ? "http://localhost:5000" : "https://portfolio-backend-h88g.vercel.app";
+var BACKEND_BASE_URL = (window.PORTFOLIO_CONFIG && window.PORTFOLIO_CONFIG.BACKEND_BASE_URL)
+    || "https://bortfolio-backend.vercel.app";
 var PROJECTS_CACHE_KEY = "rumon_projects_cache_v1";
 var CATEGORIES_CACHE_KEY = "rumon_categories_cache_v1";
 
@@ -9,6 +9,8 @@ var homeAllCategories = [];
 var homeCurrentCategory = 'all';
 var homeCurrentSubCategory = 'all';
 var homeFiltersBound = false;
+var homeModalKeydownBound = false;
+var homeParticleCleanup = null;
 
 function escapePortfolioHtml(str) {
     return String(str ?? '')
@@ -506,15 +508,24 @@ function initProjectModalListeners() {
         };
     }
 
-    window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && projectModal && projectModal.classList.contains('is-open')) {
-            closeProjectModal();
-        }
-    });
+    if (!homeModalKeydownBound) {
+        homeModalKeydownBound = true;
+        window.addEventListener('keydown', (e) => {
+            const modal = document.getElementById('projectModal');
+            if (e.key === 'Escape' && modal && modal.classList.contains('is-open')) {
+                closeProjectModal();
+            }
+        });
+    }
 }
 
 // High-Performance Particle System for Portfolio Cards
 function initPortfolioCardParticles() {
+    if (typeof homeParticleCleanup === 'function') {
+        homeParticleCleanup();
+        homeParticleCleanup = null;
+    }
+
     const canvases = Array.from(document.querySelectorAll('.portfolio-card-canvas'));
     if (canvases.length === 0) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -616,8 +627,9 @@ function initPortfolioCardParticles() {
         raf = requestAnimationFrame(animate);
     }
 
+    let observer = null;
     if (portfolioSection && 'IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries) => {
+        observer = new IntersectionObserver((entries) => {
             isSectionVisible = entries[0].isIntersecting;
             if (isSectionVisible && !raf) {
                 animate();
@@ -628,13 +640,26 @@ function initPortfolioCardParticles() {
         animate();
     }
 
-    window.addEventListener('resize', () => {
+    const onResize = () => {
         systems.forEach((s) => s.resize());
-    }, { passive: true });
+    };
+    window.addEventListener('resize', onResize, { passive: true });
 
-    window.addEventListener('beforeunload', () => {
-        if (raf) cancelAnimationFrame(raf);
-    });
+    const cleanup = () => {
+        isSectionVisible = false;
+        if (raf) {
+            cancelAnimationFrame(raf);
+            raf = 0;
+        }
+        if (observer) {
+            observer.disconnect();
+            observer = null;
+        }
+        window.removeEventListener('resize', onResize);
+    };
+    homeParticleCleanup = cleanup;
+
+    window.addEventListener('beforeunload', cleanup, { once: true });
 }
 
 // Initialize

@@ -6,11 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>All Projects | Project | Rumon</title>
     <link rel="icon" type="image/png" href="Assets/fav icon.png">
-    <!-- Eagerly prefetch projects & categories API in parallel with page load for instant rendering -->
+    <!-- Central Backend Config & Eager API Prefetch -->
+    <script src="config.js?v=2"></script>
     <script>
         (function () {
-            var isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
-            var base = isLocal ? "http://localhost:5000" : "https://portfolio-backend-h88g.vercel.app";
+            var base = (window.PORTFOLIO_CONFIG && window.PORTFOLIO_CONFIG.BACKEND_BASE_URL)
+                || "https://bortfolio-backend.vercel.app";
             window.__projectsPrefetchPromise = fetch(base + "/api/projects", { cache: "no-store" })
                 .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)); })
                 .catch(function (err) { return { __error: err }; });
@@ -74,6 +75,7 @@
             margin-bottom: 15px;
             letter-spacing: -0.5px;
             background: linear-gradient(135deg, #ffffff 30%, #b057d5 100%);
+            background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -500,8 +502,8 @@
     <div id="footer-container"></div>
 
     <script>
-        const IS_LOCAL_ENV = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
-        const BACKEND_BASE_URL = IS_LOCAL_ENV ? "http://localhost:5000" : "https://portfolio-backend-h88g.vercel.app";
+        const BACKEND_BASE_URL = (window.PORTFOLIO_CONFIG && window.PORTFOLIO_CONFIG.BACKEND_BASE_URL)
+            || "https://bortfolio-backend.vercel.app";
         const PROJECTS_CACHE_KEY = "rumon_projects_cache_v1";
         const CATEGORIES_CACHE_KEY = "rumon_categories_cache_v1";
 
@@ -510,6 +512,7 @@
         let currentCategory = 'all';
         let currentSubCategory = 'all';
         let searchQuery = '';
+        let particleCleanup = null;
 
         function escapeHtml(str) {
             return String(str ?? '')
@@ -953,9 +956,18 @@
 
         // Particle Canvas Logic
         function initParticles() {
+            if (typeof particleCleanup === 'function') {
+                particleCleanup();
+                particleCleanup = null;
+            }
+
             const canvases = Array.from(document.querySelectorAll('.portfolio-card-canvas'));
+            if (canvases.length === 0) return;
+
             const colors = ['#b057d5', '#d45b98', '#ff8453'];
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const rafIds = [];
+            let active = true;
 
             canvases.forEach(canvas => {
                 const ctx = canvas.getContext('2d');
@@ -964,6 +976,7 @@
                 let particles = [];
                 let width = 0;
                 let height = 0;
+                let rafId = 0;
 
                 function resize() {
                     const rect = parent.getBoundingClientRect();
@@ -1001,12 +1014,19 @@
                 for (let i = 0; i < 10; i++) particles.push(new Particle());
 
                 function animate() {
+                    if (!active) return;
                     ctx.clearRect(0, 0, width, height);
                     particles.forEach(p => { p.update(); p.draw(); });
-                    requestAnimationFrame(animate);
+                    rafId = requestAnimationFrame(animate);
+                    rafIds.push(rafId);
                 }
                 animate();
             });
+
+            particleCleanup = () => {
+                active = false;
+                rafIds.forEach(id => cancelAnimationFrame(id));
+            };
         }
 
         async function loadComponents() {
@@ -1023,7 +1043,7 @@
                         if (el) el.innerHTML = html;
                         if (comp.script) {
                             const script = document.createElement('script');
-                            script.src = `${comp.script}?v=4`;
+                            script.src = `${comp.script}?v=6`;
                             document.body.appendChild(script);
                         }
                     }

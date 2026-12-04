@@ -1,7 +1,6 @@
 (function () {
-    const API_BASE_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
-        ? 'http://localhost:5000/api'
-        : 'https://portfolio-backend-h88g.vercel.app/api';
+    const API_BASE_URL = (window.PORTFOLIO_CONFIG && window.PORTFOLIO_CONFIG.API_BASE_URL)
+        || 'https://bortfolio-backend.vercel.app/api';
 
     // DOMContentLoaded already fired — script is injected dynamically after HTML is ready
     // Use polling to wait for the contact section to be available
@@ -39,10 +38,10 @@
                     body: JSON.stringify({ message })
                 });
 
-                const data = await response.json();
+                const data = await response.json().catch(() => ({}));
 
                 if (!response.ok) {
-                    throw new Error(data.message || 'Something went wrong.');
+                    throw new Error(data.message || `Request failed (${response.status})`);
                 }
 
                 alert('✅ Message sent successfully!');
