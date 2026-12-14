@@ -23,7 +23,8 @@ const ABOUT_ICONS = {
     cybersecurity: `<span class="tsp-icon tsp-cyber-box"><i class="fas fa-shield-halved"></i></span>`,
     networkadmin: `<span class="tsp-icon tsp-netadmin-box"><i class="fas fa-diagram-project"></i></span>`,
     linuxadmin: `<span class="tsp-icon tsp-linux-box"><i class="fab fa-linux"></i></span>`,
-    serverhosting: `<span class="tsp-icon tsp-server-box"><i class="fas fa-server"></i></span>`
+    serverhosting: `<span class="tsp-icon tsp-server-box"><i class="fas fa-server"></i></span>`,
+    nmap: `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 12s3.8-6.2 10-6.2S22 12 22 12s-3.8 6.2-10 6.2S2 12 2 12z" fill="none" stroke="#38bdf8" stroke-width="1.9" stroke-linejoin="round"></path><circle cx="12" cy="12" r="4.2" fill="#0284c7"></circle><circle cx="12" cy="12" r="1.8" fill="#ffffff"></circle><path d="M12 4v2M12 18v2M4 12h2M18 12h2" stroke="#7dd3fc" stroke-width="1.4" stroke-linecap="round"></path></svg>`
 };
 
 const PORTRAIT_BADGES = [
@@ -31,10 +32,10 @@ const PORTRAIT_BADGES = [
     { cls: 'badge-wix', title: 'Wix', key: 'wix' },
     { cls: 'badge-shopify', title: 'Shopify', key: 'shopify' },
     { cls: 'badge-squarespace', title: 'Squarespace', key: 'squarespace' },
-    { cls: 'badge-squareup', title: 'Square Up', key: 'squareup' },
-    { cls: 'badge-webflow', title: 'Webflow', key: 'webflow' },
-    { cls: 'badge-antigravity', title: 'Antigravity', key: 'antigravity' },
-    { cls: 'badge-claude', title: 'Claude', key: 'claude' }
+    { cls: 'badge-kali', title: 'Kali Linux', key: 'kalilinux' },
+    { cls: 'badge-ubuntu', title: 'Ubuntu', key: 'ubuntu' },
+    { cls: 'badge-wireshark', title: 'Wireshark', key: 'wireshark' },
+    { cls: 'badge-nmap', title: 'Nmap', key: 'nmap' }
 ];
 
 const TECHNICAL_SKILL_ROWS = [

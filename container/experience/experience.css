@@ -340,53 +340,34 @@ a.about-contact-pill:focus-visible {
     animation-delay: 1.5s;
 }
 
-/* Right Arc: Square Up, Webflow, Antigravity, Claude */
-.badge-squareup {
+/* Right Arc: Kali Linux, Ubuntu, Wireshark, Nmap */
+.badge-kali {
     top: 20px;
     right: 44px;
     animation-delay: 0.3s;
 }
 
-.fb-squareup-box {
-    width: 28px;
-    height: 28px;
-    border-radius: 7px;
-    background: #ffffff;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.badge-webflow {
+.badge-ubuntu {
     top: 108px;
     right: 10px;
     animation-delay: 0.8s;
 }
 
-.fb-webflow-box {
-    width: 28px;
-    height: 28px;
-    border-radius: 7px;
-    background: #146ef5;
-    color: #ffffff;
-    font-weight: 800;
-    font-style: italic;
-    font-size: 1rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.badge-antigravity {
+.badge-wireshark {
     top: 204px;
     right: 10px;
     animation-delay: 1.3s;
 }
 
-.badge-claude {
+.badge-nmap {
     bottom: 20px;
     right: 44px;
     animation-delay: 1.8s;
+}
+
+.float-badge svg {
+    width: 24px;
+    height: 24px;
 }
 
 @keyframes aboutFloat {
@@ -989,10 +970,15 @@ a.about-contact-pill:focus-visible {
     .badge-shopify { top: 164px; left: 4px; }
     .badge-squarespace { bottom: 16px; left: 24px; }
 
-    .badge-squareup { top: 16px; right: 24px; }
-    .badge-webflow { top: 86px; right: 4px; }
-    .badge-antigravity { top: 164px; right: 4px; }
-    .badge-claude { bottom: 16px; right: 24px; }
+    .badge-kali { top: 16px; right: 24px; }
+    .badge-ubuntu { top: 86px; right: 4px; }
+    .badge-wireshark { top: 164px; right: 4px; }
+    .badge-nmap { bottom: 16px; right: 24px; }
+
+    .float-badge svg {
+        width: 20px;
+        height: 20px;
+    }
 }
 
 @media (max-width: 480px) {
@@ -1033,10 +1019,15 @@ a.about-contact-pill:focus-visible {
     .badge-shopify { top: 142px; left: 0; }
     .badge-squarespace { bottom: 12px; left: 16px; }
 
-    .badge-squareup { top: 12px; right: 16px; }
-    .badge-webflow { top: 74px; right: 0; }
-    .badge-antigravity { top: 142px; right: 0; }
-    .badge-claude { bottom: 12px; right: 16px; }
+    .badge-kali { top: 12px; right: 16px; }
+    .badge-ubuntu { top: 74px; right: 0; }
+    .badge-wireshark { top: 142px; right: 0; }
+    .badge-nmap { bottom: 12px; right: 16px; }
+
+    .float-badge svg {
+        width: 17px;
+        height: 17px;
+    }
 
     .education-bar-card {
         padding: 16px 18px;
