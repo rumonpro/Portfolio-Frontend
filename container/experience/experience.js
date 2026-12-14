@@ -16,7 +16,14 @@ const ABOUT_ICONS = {
     mysql: `<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c2-4 5-9 9-10 2.5-.6 4.8.4 6 2.5-1.5 0-2.5.6-3.2 1.6 1.2 1.2 2 3 2.5 5.4-1.5-1-3-1.4-4.5-1.2-1.8 1.5-3.4 2-5.2 1.7"></path><circle cx="14.5" cy="9.2" r="0.6" fill="#e2e8f0"></circle></svg>`,
     kalilinux: `<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4.5 1.5 7 5 6.5 9.5-.4 3.5-3 6-6.5 8.5-3.5-2.5-6.1-5-6.5-8.5C5 8 7.5 4.5 12 3z"></path><path d="M8.5 12.5c1.5-2 3.5-3 6-2.5-1.5 1.5-2 3-1 5"></path></svg>`,
     ubuntu: `<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e95420"></circle><circle cx="12" cy="12" r="4.5" fill="none" stroke="#ffffff" stroke-width="1.8"></circle><circle cx="12" cy="5.8" r="1.5" fill="#ffffff"></circle><circle cx="6.7" cy="15.1" r="1.5" fill="#ffffff"></circle><circle cx="17.3" cy="15.1" r="1.5" fill="#ffffff"></circle></svg>`,
-    wireshark: `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1679a7"></rect><path d="M5 17c3.5 0 4.5-9 10-10-1 3.5 0 7.5 3.5 10H5z" fill="#ffffff"></path></svg>`
+    wireshark: `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1679a7"></rect><path d="M5 17c3.5 0 4.5-9 10-10-1 3.5 0 7.5 3.5 10H5z" fill="#ffffff"></path></svg>`,
+    webdev: `<span class="tsp-icon tsp-webdev-box"><i class="fas fa-code"></i></span>`,
+    ispnetworking: `<span class="tsp-icon tsp-isp-box"><i class="fas fa-network-wired"></i></span>`,
+    cisconetworking: `<svg viewBox="0 0 28 20" width="24" height="17" aria-hidden="true"><g fill="#049fd9"><rect x="1" y="7" width="2.2" height="6" rx="1.1"></rect><rect x="5.2" y="4" width="2.2" height="12" rx="1.1"></rect><rect x="9.4" y="1.5" width="2.2" height="15" rx="1.1"></rect><rect x="13.6" y="4" width="2.2" height="12" rx="1.1"></rect><rect x="17.8" y="1.5" width="2.2" height="15" rx="1.1"></rect><rect x="22" y="4" width="2.2" height="12" rx="1.1"></rect><rect x="26.2" y="7" width="1.8" height="6" rx="0.9"></rect></g></svg>`,
+    cybersecurity: `<span class="tsp-icon tsp-cyber-box"><i class="fas fa-shield-halved"></i></span>`,
+    networkadmin: `<span class="tsp-icon tsp-netadmin-box"><i class="fas fa-diagram-project"></i></span>`,
+    linuxadmin: `<span class="tsp-icon tsp-linux-box"><i class="fab fa-linux"></i></span>`,
+    serverhosting: `<span class="tsp-icon tsp-server-box"><i class="fas fa-server"></i></span>`
 };
 
 const PORTRAIT_BADGES = [
@@ -32,28 +39,19 @@ const PORTRAIT_BADGES = [
 
 const TECHNICAL_SKILL_ROWS = [
     [
-        { label: 'WordPress', key: 'wordpress' },
-        { label: 'Elementor', key: 'elementor' },
-        { label: 'Gutenberg', key: 'gutenberg' },
-        { label: 'JetEngine', key: 'jetengine' }
-    ],
-    [
-        { label: 'WooCommerce', key: 'woocommerce' },
-        { label: 'Shopify', key: 'shopify' },
-        { label: 'Wix', key: 'wix' },
-        { label: 'Squarespace', key: 'squarespace' }
-    ],
-    [
-        { label: 'Square Up', key: 'squareup' },
-        { label: 'PageFly', key: 'pagefly' },
+        { label: 'Web Development', key: 'webdev' },
+        { label: 'Claude', key: 'claude' },
         { label: 'Antigravity', key: 'antigravity' },
-        { label: 'Claude', key: 'claude' }
+        { label: 'ISP Networking', key: 'ispnetworking' }
     ],
     [
-        { label: 'MySQL', key: 'mysql' },
-        { label: 'Kali Linux', key: 'kalilinux' },
-        { label: 'Ubuntu', key: 'ubuntu' },
-        { label: 'Wireshark', key: 'wireshark' }
+        { label: 'Cisco Networking', key: 'cisconetworking' },
+        { label: 'Cybersecurity', key: 'cybersecurity' },
+        { label: 'Network Administration', key: 'networkadmin' }
+    ],
+    [
+        { label: 'Linux Administration', key: 'linuxadmin' },
+        { label: 'Server & Hosting Management', key: 'serverhosting' }
     ]
 ];
 

@@ -679,6 +679,60 @@ a.about-contact-pill:focus-visible {
     font-size: 0.68rem;
 }
 
+.tsp-webdev-box {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    color: #ffffff;
+    font-size: 0.72rem;
+}
+
+.tsp-isp-box {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: #ffffff;
+    font-size: 0.72rem;
+}
+
+.tsp-cyber-box {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #9333ea, #ec4899);
+    color: #ffffff;
+    font-size: 0.74rem;
+}
+
+.tsp-netadmin-box {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    color: #ffffff;
+    font-size: 0.72rem;
+}
+
+.tsp-linux-box {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #eab308, #f97316);
+    color: #0b0c16;
+    font-size: 0.85rem;
+}
+
+.tsp-server-box {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #10b981, #0d9488);
+    color: #ffffff;
+    font-size: 0.72rem;
+}
+
 /* ==========================================================================
    Bottom Bar: Education Card + Let's Work Together CTA
    ========================================================================== */
@@ -802,13 +856,14 @@ a.about-contact-pill:focus-visible {
    ========================================================================== */
 @media (max-width: 1360px) and (min-width: 1181px) {
     .tech-skills-row {
-        gap: 6px;
+        flex-wrap: wrap;
+        gap: 8px;
     }
 
     .tech-skill-pill {
-        padding: 6px 9px;
-        font-size: 0.77rem;
-        gap: 5px;
+        padding: 7px 11px;
+        font-size: 0.8rem;
+        gap: 6px;
     }
 }
 
