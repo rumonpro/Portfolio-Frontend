@@ -25,6 +25,7 @@ const ABOUT_ICONS = {
     networkadmin: `<span class="tsp-icon tsp-netadmin-box"><i class="fas fa-diagram-project"></i></span>`,
     linuxadmin: `<span class="tsp-icon tsp-linux-box"><i class="fab fa-linux"></i></span>`,
     serverhosting: `<span class="tsp-icon tsp-server-box"><i class="fas fa-server"></i></span>`,
+    seo: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="rgba(16, 185, 129, 0.16)" stroke="#34d399" stroke-width="2"></circle><line x1="15.4" y1="15.4" x2="21" y2="21" stroke="#34d399" stroke-width="2.4" stroke-linecap="round"></line><polyline points="6.8,12.2 9.4,9.6 11.2,11.1 14.2,7.8" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline><polyline points="12.2,7.8 14.2,7.8 14.2,9.8" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>`,
     nmap: `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 12s3.8-6.2 10-6.2S22 12 22 12s-3.8 6.2-10 6.2S2 12 2 12z" fill="none" stroke="#38bdf8" stroke-width="1.9" stroke-linejoin="round"></path><circle cx="12" cy="12" r="4.2" fill="#0284c7"></circle><circle cx="12" cy="12" r="1.8" fill="#ffffff"></circle><path d="M12 4v2M12 18v2M4 12h2M18 12h2" stroke="#7dd3fc" stroke-width="1.4" stroke-linecap="round"></path></svg>`
 };
 
@@ -32,7 +33,7 @@ const PORTRAIT_BADGES = [
     { cls: 'badge-wp', title: 'WordPress', key: 'wordpress' },
     { cls: 'badge-wix', title: 'Wix', key: 'wix' },
     { cls: 'badge-shopify', title: 'Shopify', key: 'shopify' },
-    { cls: 'badge-squarespace', title: 'Squarespace', key: 'squarespace' },
+    { cls: 'badge-seo', title: 'SEO', key: 'seo' },
     { cls: 'badge-kali', title: 'Kali Linux', key: 'kalilinux' },
     { cls: 'badge-ubuntu', title: 'Ubuntu', key: 'ubuntu' },
     { cls: 'badge-wireshark', title: 'Wireshark', key: 'wireshark' },

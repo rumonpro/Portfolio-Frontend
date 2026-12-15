@@ -334,7 +334,7 @@ a.about-contact-pill:focus-visible {
     animation-delay: 1s;
 }
 
-.badge-squarespace {
+.badge-seo {
     bottom: 20px;
     left: 44px;
     animation-delay: 1.5s;
@@ -976,7 +976,7 @@ a.about-contact-pill:focus-visible {
     .badge-wp { top: 16px; left: 24px; }
     .badge-wix { top: 86px; left: 4px; }
     .badge-shopify { top: 164px; left: 4px; }
-    .badge-squarespace { bottom: 16px; left: 24px; }
+    .badge-seo { bottom: 16px; left: 24px; }
 
     .badge-kali { top: 16px; right: 24px; }
     .badge-ubuntu { top: 86px; right: 4px; }
@@ -1025,7 +1025,7 @@ a.about-contact-pill:focus-visible {
     .badge-wp { top: 12px; left: 16px; }
     .badge-wix { top: 74px; left: 0; }
     .badge-shopify { top: 142px; left: 0; }
-    .badge-squarespace { bottom: 12px; left: 16px; }
+    .badge-seo { bottom: 12px; left: 16px; }
 
     .badge-kali { top: 12px; right: 16px; }
     .badge-ubuntu { top: 74px; right: 0; }
