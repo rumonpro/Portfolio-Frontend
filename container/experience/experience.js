@@ -18,6 +18,7 @@ const ABOUT_ICONS = {
     ubuntu: `<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e95420"></circle><circle cx="12" cy="12" r="4.5" fill="none" stroke="#ffffff" stroke-width="1.8"></circle><circle cx="12" cy="5.8" r="1.5" fill="#ffffff"></circle><circle cx="6.7" cy="15.1" r="1.5" fill="#ffffff"></circle><circle cx="17.3" cy="15.1" r="1.5" fill="#ffffff"></circle></svg>`,
     wireshark: `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1679a7"></rect><path d="M5 17c3.5 0 4.5-9 10-10-1 3.5 0 7.5 3.5 10H5z" fill="#ffffff"></path></svg>`,
     webdev: `<span class="tsp-icon tsp-webdev-box"><i class="fas fa-code"></i></span>`,
+    seogeo: `<span class="tsp-icon tsp-seogeo-box"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"></circle><line x1="15" y1="15" x2="20.5" y2="20.5"></line><polyline points="7.5,11.5 9.8,9.2 11.4,10.6 13.5,8.2"></polyline></svg></span>`,
     ispnetworking: `<span class="tsp-icon tsp-isp-box"><i class="fas fa-network-wired"></i></span>`,
     cisconetworking: `<svg viewBox="0 0 28 20" width="24" height="17" aria-hidden="true"><g fill="#049fd9"><rect x="1" y="7" width="2.2" height="6" rx="1.1"></rect><rect x="5.2" y="4" width="2.2" height="12" rx="1.1"></rect><rect x="9.4" y="1.5" width="2.2" height="15" rx="1.1"></rect><rect x="13.6" y="4" width="2.2" height="12" rx="1.1"></rect><rect x="17.8" y="1.5" width="2.2" height="15" rx="1.1"></rect><rect x="22" y="4" width="2.2" height="12" rx="1.1"></rect><rect x="26.2" y="7" width="1.8" height="6" rx="0.9"></rect></g></svg>`,
     cybersecurity: `<span class="tsp-icon tsp-cyber-box"><i class="fas fa-shield-halved"></i></span>`,
@@ -41,12 +42,15 @@ const PORTRAIT_BADGES = [
 const TECHNICAL_SKILL_ROWS = [
     [
         { label: 'Web Development', key: 'webdev' },
-        { label: 'Claude', key: 'claude' },
-        { label: 'Antigravity', key: 'antigravity' },
-        { label: 'ISP Networking', key: 'ispnetworking' }
+        { label: 'SEO & GEO', key: 'seogeo' },
+        { label: 'Claude', key: 'claude' }
     ],
     [
-        { label: 'Cisco Networking', key: 'cisconetworking' },
+        { label: 'Antigravity', key: 'antigravity' },
+        { label: 'ISP Networking', key: 'ispnetworking' },
+        { label: 'Cisco Networking', key: 'cisconetworking' }
+    ],
+    [
         { label: 'Cybersecurity', key: 'cybersecurity' },
         { label: 'Network Administration', key: 'networkadmin' }
     ],
